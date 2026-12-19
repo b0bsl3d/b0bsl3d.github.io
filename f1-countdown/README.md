@@ -2,6 +2,8 @@
 
 Files the F1 Countdown Home Screen widget loads from this site.
 
+To make your own copy of the widget, see [guide/](guide/README.md): instructions, the prompt and reference pictures.
+
 - `carbon-red.jpg`: carbon fibre background photo.
 - `flags/<code>.png`: country flags, 640x480 (4:3), named by lowercase ISO 3166-1 code (`bh.png`, `gb.png`, `ae.png`).
   Rendered from the SVGs of [flag-icons](https://github.com/lipis/flag-icons) 7.9.0 (MIT licence, see `flags/LICENSE-flag-icons.txt`).
