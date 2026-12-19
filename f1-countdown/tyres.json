@@ -1,6 +1,10 @@
 {
-  "note": "Tyre compounds Pirelli nominates for each Grand Prix, as [hard, medium, soft], e.g. [\"C1\", \"C2\", \"C3\"]. Keyed by season, then by Jolpica circuitId (or city). Pirelli usually announces them a couple of weeks before each race. Empty until announced.",
+  "note": "Tyre compounds Pirelli nominates for each Grand Prix, as [hard, medium, soft], e.g. [\"C1\", \"C2\", \"C3\"]. Keyed by season, then by Jolpica circuitId (or city). Pirelli usually announces them a couple of weeks before each race. Entries written as {\"c\": [...], \"sample\": true} are made-up placeholders for testing the widget; the widget labels them 'sample', and the weekly task replaces them with Pirelli's real choices.",
   "seasons": {
-    "2027": {}
+    "2027": {
+      "Sakhir": { "c": ["C1", "C2", "C3"], "sample": true },
+      "bahrain": { "c": ["C1", "C2", "C3"], "sample": true },
+      "jeddah": { "c": ["C3", "C4", "C5"], "sample": true }
+    }
   }
 }
