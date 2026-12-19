@@ -8,5 +8,11 @@ private repos.
 | --- | --- | --- |
 | Three-Body Chaos Lab | https://b0bsl3d.github.io/threebody/support.html | https://b0bsl3d.github.io/threebody/privacy.html |
 
+## Other projects
+
+| Folder | Purpose |
+| --- | --- |
+| [f1-countdown/](f1-countdown/) | Assets for my F1 Countdown Claude Home Screen widget (carbon fibre background, country flags, circuit outlines), plus a [guide](f1-countdown/guide/README.md) with the prompt and pictures for making your own. |
+
 These addresses are in App Store Connect and in the apps themselves, so
 don't rename this repo or move the pages.
