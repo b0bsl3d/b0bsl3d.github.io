@@ -1,0 +1,6 @@
+{
+  "note": "Tyre compounds Pirelli nominates for each Grand Prix, as [hard, medium, soft], e.g. [\"C1\", \"C2\", \"C3\"]. Keyed by season, then by Jolpica circuitId (or city). Pirelli usually announces them a couple of weeks before each race. Empty until announced.",
+  "seasons": {
+    "2027": {}
+  }
+}

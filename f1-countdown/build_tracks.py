@@ -2,6 +2,7 @@
 import json, math, sys
 
 src = json.load(open("/home/claude/f1-circuits/f1-circuits.geojson"))
+LOC = {f["properties"]["id"]: (f["properties"]["lat"], f["properties"]["lon"]) for f in json.load(open("/home/claude/f1-circuits/f1-locations.geojson"))["features"]}
 # Names the widget can look a circuit up by: Jolpica circuitId and locality, plus the backup calendar's locality.
 KEYS = {
     "bh-2002": ["bahrain", "Sakhir"], "sa-2021": ["jeddah", "Jeddah"], "au-1953": ["albert_park", "Melbourne"],
@@ -31,7 +32,7 @@ def rdp(pts, eps):
     if dmax <= eps: return [pts[0], pts[-1]]
     return rdp(pts[:i + 1], eps)[:-1] + rdp(pts[i:], eps)
 
-out = {"note": "Circuit outlines from github.com/bacinger/f1-circuits (MIT, (c) Tomislav Bacinger), simplified. p: x then y, 3 digits each, 0..999 of the box; a: width/height.", "tracks": {}, "keys": {}}
+out = {"note": "Circuit outlines from github.com/bacinger/f1-circuits (MIT, (c) Tomislav Bacinger), simplified. p: x then y, 3 digits each, 0..999 of the box; a: width/height; c: circuit latitude and longitude.", "tracks": {}, "keys": {}}
 for f in src["features"]:
     tid = f["properties"]["id"]; pts = f["geometry"]["coordinates"]
     lat0 = sum(p[1] for p in pts) / len(pts); k = math.cos(math.radians(lat0))
@@ -46,6 +47,7 @@ for f in src["features"]:
     w, h = (x1 - x0) / s, (y1 - y0) / s
     code = "".join("%03d%03d" % (round(x / w * 999), round(y / h * 999)) for x, y in n)
     out["tracks"][tid] = {"name": f["properties"]["Name"], "a": round(a, 3), "p": code}
+    if tid in LOC: out["tracks"][tid]["c"] = [round(LOC[tid][0], 3), round(LOC[tid][1], 3)]   # circuit location (lat, lon), for the weather forecast
     for key in KEYS.get(tid, []): out["keys"][key] = tid
     print(tid, len(pts), "->", len(n), file=sys.stderr)
 json.dump(out, open(sys.argv[1], "w"), ensure_ascii=False, separators=(",", ":"))
