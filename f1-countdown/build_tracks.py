@@ -1,8 +1,11 @@
-"""Build f1-countdown/tracks.json from bacinger/f1-circuits (MIT): each outline simplified, normalised to 0..1, 3-digit coded."""
-import json, math, sys
+"""Build f1-countdown/tracks.json from bacinger/f1-circuits (MIT): each outline simplified, normalised to 0..1, 3-digit coded.
 
-src = json.load(open("/home/claude/f1-circuits/f1-circuits.geojson"))
-LOC = {f["properties"]["id"]: (f["properties"]["lat"], f["properties"]["lon"]) for f in json.load(open("/home/claude/f1-circuits/f1-locations.geojson"))["features"]}
+    python3 build_tracks.py --src <folder with f1-circuits.geojson and f1-locations.geojson> tracks.json
+
+This writes outlines only. build_track_details.py runs the same code and adds the circuit details ("d").
+"""
+import argparse, json, math, os, sys
+
 # Names the widget can look a circuit up by: Jolpica circuitId and locality, plus the backup calendar's locality.
 KEYS = {
     "bh-2002": ["bahrain", "Sakhir"], "sa-2021": ["jeddah", "Jeddah"], "au-1953": ["albert_park", "Melbourne"],
@@ -21,6 +24,9 @@ KEYS = {
     "ar-1952": ["galvez", "Buenos Aires"], "fr-1960": ["magny_cours", "Magny Cours"], "us-1909": ["indianapolis", "Indianapolis"],
     "us-1956": ["watkins_glen", "Watkins Glen"], "br-1977": ["jacarepagua", "Rio de Janeiro"],
 }
+NOTE = ("Circuit outlines from github.com/bacinger/f1-circuits (MIT, (c) Tomislav Bacinger), simplified. "
+        "p: x then y, 3 digits each, 0..999 of the box; a: width/height; c: circuit latitude and longitude.")
+EPS = 0.004   # simplification tolerance, as a fraction of the outline's longer side
 
 def rdp(pts, eps):
     if len(pts) < 3: return pts
@@ -32,9 +38,17 @@ def rdp(pts, eps):
     if dmax <= eps: return [pts[0], pts[-1]]
     return rdp(pts[:i + 1], eps)[:-1] + rdp(pts[i:], eps)
 
-out = {"note": "Circuit outlines from github.com/bacinger/f1-circuits (MIT, (c) Tomislav Bacinger), simplified. p: x then y, 3 digits each, 0..999 of the box; a: width/height; c: circuit latitude and longitude.", "tracks": {}, "keys": {}}
-for f in src["features"]:
-    tid = f["properties"]["id"]; pts = f["geometry"]["coordinates"]
+def encode(n, w, h):
+    """Points in box units (0..w, 0..h) -> the 3-digit string of `p`."""
+    return "".join("%03d%03d" % (round(x / w * 999), round(y / h * 999)) for x, y in n)
+
+def outline(f):
+    """One bacinger feature -> (tracks entry without "c", geometry).
+
+    The geometry keeps what build_track_details.py needs: the projection (x = lon * k, y = -lat, then minus x0/y0 and
+    divided by s, so north is up and y grows downwards), the box size w and h in those units, the full outline `full`
+    and the simplified one `n` (both open rings in box units, bacinger's vertex order)."""
+    pts = f["geometry"]["coordinates"]
     lat0 = sum(p[1] for p in pts) / len(pts); k = math.cos(math.radians(lat0))
     xy = [(p[0] * k, -p[1]) for p in pts]
     if xy[0] != xy[-1]: xy.append(xy[0])
@@ -42,12 +56,40 @@ for f in src["features"]:
     s = max(x1 - x0, y1 - y0); a = (x1 - x0) / (y1 - y0)
     n = [((x - x0) / s, (y - y0) / s) for x, y in xy]
     if n[0] == n[-1]: n = n[:-1]
+    full = list(n)
     far = max(range(len(n)), key=lambda i: math.dist(n[0], n[i]))
-    n = rdp(n[:far + 1], 0.004)[:-1] + rdp(n[far:] + [n[0]], 0.004)[:-1]
+    n = rdp(n[:far + 1], EPS)[:-1] + rdp(n[far:] + [n[0]], EPS)[:-1]
     w, h = (x1 - x0) / s, (y1 - y0) / s
-    code = "".join("%03d%03d" % (round(x / w * 999), round(y / h * 999)) for x, y in n)
-    out["tracks"][tid] = {"name": f["properties"]["Name"], "a": round(a, 3), "p": code}
-    if tid in LOC: out["tracks"][tid]["c"] = [round(LOC[tid][0], 3), round(LOC[tid][1], 3)]   # circuit location (lat, lon), for the weather forecast
-    for key in KEYS.get(tid, []): out["keys"][key] = tid
-    print(tid, len(pts), "->", len(n), file=sys.stderr)
-json.dump(out, open(sys.argv[1], "w"), ensure_ascii=False, separators=(",", ":"))
+    entry = {"name": f["properties"]["Name"], "a": round(a, 3), "p": encode(n, w, h)}
+    geo = {"k": k, "x0": x0, "y0": y0, "s": s, "w": w, "h": h, "a": a, "full": full, "n": n, "count": len(pts)}
+    return entry, geo
+
+def build(src_dir):
+    """-> (tracks.json content, {track id: geometry})."""
+    src = json.load(open(os.path.join(src_dir, "f1-circuits.geojson")))
+    loc = {f["properties"]["id"]: (f["properties"]["lat"], f["properties"]["lon"])
+           for f in json.load(open(os.path.join(src_dir, "f1-locations.geojson")))["features"]}
+    out = {"note": NOTE, "tracks": {}, "keys": {}}
+    geos = {}
+    for f in src["features"]:
+        tid = f["properties"]["id"]
+        entry, geo = outline(f)
+        out["tracks"][tid] = entry
+        if tid in loc: entry["c"] = [round(loc[tid][0], 3), round(loc[tid][1], 3)]   # circuit location (lat, lon), for the weather forecast
+        for key in KEYS.get(tid, []): out["keys"][key] = tid
+        geos[tid] = geo
+    return out, geos
+
+def write(out, path):
+    with open(path, "w") as fh:
+        json.dump(out, fh, ensure_ascii=False, separators=(",", ":"))
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--src", required=True, help="folder holding bacinger's f1-circuits.geojson and f1-locations.geojson")
+    ap.add_argument("out", help="tracks.json to write")
+    args = ap.parse_args()
+    out, geos = build(args.src)
+    for tid, g in geos.items():
+        print(tid, g["count"], "->", len(g["n"]), file=sys.stderr)
+    write(out, args.out)

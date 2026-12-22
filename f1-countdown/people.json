@@ -1,0 +1,725 @@
+{
+  "note": "Links only; the app downloads each image from its original host and caches it. wiki.* = Wikimedia Commons photos (credit/licence/page given; CC BY-SA needs attribution + share-alike, crop = derivative). f1.* = formula1.com headshots via OpenF1 (F1 copyright, private use). crop = [x,y,w,h] fractions of the downloaded image, top-left origin, square in pixels. teams.*.logo: Commons public-domain/CC0 where possible, else en.wikipedia non-free (fair use) - private use only. dark=true means a mostly dark logo: show it on a light chip. 'active' = on the final 2026 race grid.",
+  "generated": "2026-12-22",
+  "drivers": {
+    "antonelli": {
+      "name": "Andrea Kimi Antonelli",
+      "team": "mercedes",
+      "active": true,
+      "wiki": {
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/2026-08-23_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2026_STP_3010_%28cropped2%29.jpg/500px-2026-08-23_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2026_STP_3010_%28cropped2%29.jpg",
+        "crop": [
+          0.1276,
+          0.0799,
+          0.8724,
+          0.6152
+        ],
+        "credit": "Steffen Prößdorf",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:2026-08-23_Motorsport,_Formel_1,_Gro%C3%9Fer_Preis_der_Niederlande_2026_STP_3010_(cropped2).jpg",
+        "date": "2026-08"
+      },
+      "f1": {
+        "img": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/K/ANDANT01_Kimi_Antonelli/andant01.png.transform/3col/image.png",
+        "crop": [
+          0.1122,
+          0.098,
+          0.7354,
+          0.7354
+        ]
+      }
+    },
+    "max_verstappen": {
+      "name": "Max Verstappen",
+      "team": "red_bull",
+      "active": true,
+      "wiki": {
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Max_Verstappen_at_the_Red_Bull_Fan_Zone_%E2%80%93_Crown_Riverwalk%2C_Melbourne_%28028A7659%29_-_cropped.jpg/500px-Max_Verstappen_at_the_Red_Bull_Fan_Zone_%E2%80%93_Crown_Riverwalk%2C_Melbourne_%28028A7659%29_-_cropped.jpg",
+        "crop": [
+          0,
+          0.2897,
+          1,
+          0.6667
+        ],
+        "credit": "Yu Chu Chin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Max_Verstappen_at_the_Red_Bull_Fan_Zone_%E2%80%93_Crown_Riverwalk,_Melbourne_(028A7659)_-_cropped.jpg",
+        "date": "2026-03"
+      },
+      "f1": {
+        "img": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/M/MAXVER01_Max_Verstappen/maxver01.png.transform/3col/image.png",
+        "crop": [
+          0.1035,
+          0.0872,
+          0.7197,
+          0.7197
+        ]
+      }
+    },
+    "russell": {
+      "name": "George Russell",
+      "team": "mercedes",
+      "active": true,
+      "wiki": {
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Podium_celebration_at_the_2026_Australian_Grand_Prix_%28028A8767%29_cropped.jpg/500px-Podium_celebration_at_the_2026_Australian_Grand_Prix_%28028A8767%29_cropped.jpg",
+        "crop": [
+          0.2403,
+          0.1046,
+          0.6454,
+          0.4303
+        ],
+        "credit": "Yu Chu Chin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Podium_celebration_at_the_2026_Australian_Grand_Prix_(028A8767)_cropped.jpg",
+        "date": "2026-03"
+      },
+      "f1": {
+        "img": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/G/GEORUS01_George_Russell/georus01.png.transform/3col/image.png",
+        "crop": [
+          0.0186,
+          0.0619,
+          0.744,
+          0.744
+        ]
+      }
+    },
+    "norris": {
+      "name": "Lando Norris",
+      "team": "mclaren",
+      "active": true,
+      "wiki": {
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/2026_Chinese_GP_-_Lando_Norris_%28cropped%29.jpg/500px-2026_Chinese_GP_-_Lando_Norris_%28cropped%29.jpg",
+        "crop": [
+          0.3153,
+          0.2688,
+          0.4762,
+          0.2544
+        ],
+        "credit": "Liauzh",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Lando_Norris_(cropped).jpg",
+        "date": "2026-03"
+      },
+      "f1": {
+        "img": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/L/LANNOR01_Lando_Norris/lannor01.png.transform/3col/image.png",
+        "crop": [
+          0.0876,
+          0.1024,
+          0.7355,
+          0.7355
+        ]
+      }
+    },
+    "hamilton": {
+      "name": "Lewis Hamilton",
+      "team": "ferrari",
+      "active": true,
+      "wiki": {
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Prime_Minister_Keir_Starmer_meets_Sir_Lewis_Hamilton_%2854566928382%29_%28cropped%29.jpg/500px-Prime_Minister_Keir_Starmer_meets_Sir_Lewis_Hamilton_%2854566928382%29_%28cropped%29.jpg",
+        "crop": [
+          0.151,
+          0.1227,
+          0.6671,
+          0.5001
+        ],
+        "credit": "Picture by Lauren Hurley / No 10 Downing Street",
+        "licence": "OGL 3",
+        "licenceUrl": "http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3",
+        "page": "https://commons.wikimedia.org/wiki/File:Prime_Minister_Keir_Starmer_meets_Sir_Lewis_Hamilton_(54566928382)_(cropped).jpg",
+        "date": "2025-06"
+      },
+      "f1": {
+        "img": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/L/LEWHAM01_Lewis_Hamilton/lewham01.png.transform/3col/image.png",
+        "crop": [
+          0.0468,
+          0.063,
+          0.7382,
+          0.7382
+        ]
+      }
+    },
+    "leclerc": {
+      "name": "Charles Leclerc",
+      "team": "ferrari",
+      "active": true,
+      "wiki": {
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Charles_Leclerc_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_%28028A8638%29_%28cropped%29.jpg/500px-Charles_Leclerc_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_%28028A8638%29_%28cropped%29.jpg",
+        "crop": [
+          0.2605,
+          0.2425,
+          0.6351,
+          0.5346
+        ],
+        "credit": "Yu Chu Chin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Charles_Leclerc_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_(028A8638)_(cropped).jpg",
+        "date": "2026-03"
+      },
+      "f1": {
+        "img": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/C/CHALEC01_Charles_Leclerc/chalec01.png.transform/3col/image.png",
+        "crop": [
+          0.0638,
+          0.1182,
+          0.7277,
+          0.7277
+        ]
+      }
+    },
+    "piastri": {
+      "name": "Oscar Piastri",
+      "team": "mclaren",
+      "active": true,
+      "wiki": {
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/2026_Chinese_GP_-_Oscar_Piastri_%28cropped%29_%28cropped%29.jpg/500px-2026_Chinese_GP_-_Oscar_Piastri_%28cropped%29_%28cropped%29.jpg",
+        "crop": [
+          0.1688,
+          0.1269,
+          0.5867,
+          0.4405
+        ],
+        "credit": "Liauzh",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Oscar_Piastri_(cropped)_(cropped).jpg",
+        "date": "2026-03"
+      },
+      "f1": {
+        "img": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/O/OSCPIA01_Oscar_Piastri/oscpia01.png.transform/3col/image.png",
+        "crop": [
+          0.0865,
+          0.0845,
+          0.7235,
+          0.7235
+        ]
+      }
+    },
+    "hadjar": {
+      "name": "Isack Hadjar",
+      "team": "red_bull",
+      "active": true,
+      "wiki": {
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Isack_Hadjar_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_%28028A8753%29_%28cropped%29.jpg/500px-Isack_Hadjar_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_%28028A8753%29_%28cropped%29.jpg",
+        "crop": [
+          0.0152,
+          0.1311,
+          0.9848,
+          0.7295
+        ],
+        "credit": "Yu Chu Chin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Isack_Hadjar_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_(028A8753)_(cropped).jpg",
+        "date": "2026-03"
+      },
+      "f1": {
+        "img": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/I/ISAHAD01_Isack_Hadjar/isahad01.png.transform/3col/image.png",
+        "crop": [
+          0.001,
+          0.0679,
+          0.7109,
+          0.7109
+        ]
+      }
+    },
+    "lawson": {
+      "name": "Liam Lawson",
+      "team": "rb",
+      "active": true,
+      "wiki": {
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Liam_Lawson_at_the_Red_Bull_Fan_Zone_%E2%80%93_Crown_Riverwalk%2C_Melbourne_%28028A7795%29.jpg/500px-Liam_Lawson_at_the_Red_Bull_Fan_Zone_%E2%80%93_Crown_Riverwalk%2C_Melbourne_%28028A7795%29.jpg",
+        "crop": [
+          0,
+          0.2243,
+          1,
+          0.6667
+        ],
+        "credit": "Yu Chu Chin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Liam_Lawson_at_the_Red_Bull_Fan_Zone_%E2%80%93_Crown_Riverwalk,_Melbourne_(028A7795).jpg",
+        "date": "2026-03"
+      },
+      "f1": {
+        "img": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/L/LIALAW01_Liam_Lawson/lialaw01.png.transform/3col/image.png",
+        "crop": [
+          0.1106,
+          0.0974,
+          0.7275,
+          0.7275
+        ]
+      }
+    },
+    "gasly": {
+      "name": "Pierre Gasly",
+      "team": "alpine",
+      "active": true,
+      "f1": {
+        "img": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/P/PIEGAS01_Pierre_Gasly/piegas01.png.transform/3col/image.png",
+        "crop": [
+          0.1123,
+          0.047,
+          0.7175,
+          0.7175
+        ]
+      }
+    },
+    "arvid_lindblad": {
+      "name": "Arvid Lindblad",
+      "team": "rb",
+      "active": true,
+      "wiki": {
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Arvid_Lindblad_at_the_Red_Bull_Fan_Zone_%E2%80%93_Crown_Riverwalk%2C_Melbourne_%28028A7869%29_%28cropped%29.jpg/500px-Arvid_Lindblad_at_the_Red_Bull_Fan_Zone_%E2%80%93_Crown_Riverwalk%2C_Melbourne_%28028A7869%29_%28cropped%29.jpg",
+        "crop": [
+          0,
+          0.166,
+          1,
+          0.7133
+        ],
+        "credit": "Yu Chu Chin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Arvid_Lindblad_at_the_Red_Bull_Fan_Zone_%E2%80%93_Crown_Riverwalk,_Melbourne_(028A7869)_(cropped).jpg",
+        "date": "2026-03"
+      }
+    },
+    "colapinto": {
+      "name": "Franco Colapinto",
+      "team": "alpine",
+      "active": true,
+      "wiki": {
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Franco_Colapinto_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_%28028A8698%29_cropped.jpg/500px-Franco_Colapinto_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_%28028A8698%29_cropped.jpg",
+        "crop": [
+          0,
+          0.1542,
+          1,
+          0.6667
+        ],
+        "credit": "Yu Chu Chin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Franco_Colapinto_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_(028A8698)_cropped.jpg",
+        "date": "2026-03"
+      },
+      "f1": {
+        "img": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/F/FRACOL01_Franco_Colapinto/fracol01.png.transform/3col/image.png",
+        "crop": [
+          0.217,
+          0.0526,
+          0.7193,
+          0.7193
+        ]
+      }
+    },
+    "bearman": {
+      "name": "Oliver Bearman",
+      "team": "haas",
+      "active": true,
+      "wiki": {
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/2025_Japan_GP_-_Haas_-_Oliver_Bearman_-_Thursday_%28cropped%29.jpg/500px-2025_Japan_GP_-_Haas_-_Oliver_Bearman_-_Thursday_%28cropped%29.jpg",
+        "crop": [
+          0.1731,
+          0.0789,
+          0.8269,
+          0.5321
+        ],
+        "credit": "Liauzh",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:2025_Japan_GP_-_Haas_-_Oliver_Bearman_-_Thursday_(cropped).jpg",
+        "date": "2025-04"
+      },
+      "f1": {
+        "img": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/O/OLIBEA01_Oliver_Bearman/olibea01.png.transform/3col/image.png",
+        "crop": [
+          0.1089,
+          0.0651,
+          0.7292,
+          0.7292
+        ]
+      }
+    },
+    "bortoleto": {
+      "name": "Gabriel Bortoleto",
+      "team": "audi",
+      "active": true,
+      "wiki": {
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Gabriel_Bortoleto_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_%28028A8581%29_cropped.jpg/500px-Gabriel_Bortoleto_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_%28028A8581%29_cropped.jpg",
+        "crop": [
+          0,
+          0.189,
+          1,
+          0.6667
+        ],
+        "credit": "Yu Chu Chin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Gabriel_Bortoleto_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_(028A8581)_cropped.jpg",
+        "date": "2026-03"
+      },
+      "f1": {
+        "img": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/G/GABBOR01_Gabriel_Bortoleto/gabbor01.png.transform/3col/image.png",
+        "crop": [
+          0.1114,
+          0.1244,
+          0.6928,
+          0.6928
+        ]
+      }
+    },
+    "hulkenberg": {
+      "name": "Nico Hülkenberg",
+      "team": "audi",
+      "active": true,
+      "wiki": {
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/2026_Chinese_GP_-_Nico_Hulkenberg.jpg/500px-2026_Chinese_GP_-_Nico_Hulkenberg.jpg",
+        "crop": [
+          0.3184,
+          0.1399,
+          0.4198,
+          0.2799
+        ],
+        "credit": "Liauzh",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Nico_Hulkenberg.jpg",
+        "date": "2026-03"
+      },
+      "f1": {
+        "img": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/N/NICHUL01_Nico_Hulkenberg/nichul01.png.transform/3col/image.png",
+        "crop": [
+          0.1433,
+          0.1213,
+          0.6528,
+          0.6528
+        ]
+      }
+    },
+    "sainz": {
+      "name": "Carlos Sainz",
+      "team": "williams",
+      "active": true,
+      "wiki": {
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Carlos_Sainz_at_the_83rd_Venice_FILM_festival-9_%28cropped%29.jpg/500px-Carlos_Sainz_at_the_83rd_Venice_FILM_festival-9_%28cropped%29.jpg",
+        "crop": [
+          0.115,
+          0.1751,
+          0.808,
+          0.6206
+        ],
+        "credit": "LucaFazPhoto",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Carlos_Sainz_at_the_83rd_Venice_FILM_festival-9_(cropped).jpg",
+        "date": "2026-09"
+      },
+      "f1": {
+        "img": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/C/CARSAI01_Carlos_Sainz/carsai01.png.transform/3col/image.png",
+        "crop": [
+          0.0146,
+          0.1025,
+          0.7523,
+          0.7523
+        ]
+      }
+    },
+    "ocon": {
+      "name": "Esteban Ocon",
+      "team": "haas",
+      "active": false,
+      "wiki": {
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Esteban_Ocon_2024_Suzuka_%28cropped%29.jpg/500px-Esteban_Ocon_2024_Suzuka_%28cropped%29.jpg",
+        "crop": [
+          0.1014,
+          0.1019,
+          0.7693,
+          0.6144
+        ],
+        "credit": "Rrtb505050",
+        "licence": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "page": "https://commons.wikimedia.org/wiki/File:Esteban_Ocon_2024_Suzuka_(cropped).jpg",
+        "date": "2024-04"
+      },
+      "f1": {
+        "img": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/E/ESTOCO01_Esteban_Ocon/estoco01.png.transform/3col/image.png",
+        "crop": [
+          0.0889,
+          0.1037,
+          0.7572,
+          0.7572
+        ]
+      }
+    },
+    "alonso": {
+      "name": "Fernando Alonso",
+      "team": "aston_martin",
+      "active": true,
+      "wiki": {
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/2026_Chinese_GP_-_Fernando_Alonso.jpg/500px-2026_Chinese_GP_-_Fernando_Alonso.jpg",
+        "crop": [
+          0.3361,
+          0.2159,
+          0.3677,
+          0.2756
+        ],
+        "credit": "Liauzh",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Fernando_Alonso.jpg",
+        "date": "2026-03"
+      },
+      "f1": {
+        "img": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/F/FERALO01_Fernando_Alonso/feralo01.png.transform/3col/image.png",
+        "crop": [
+          0.0463,
+          0.1186,
+          0.7146,
+          0.7146
+        ]
+      }
+    },
+    "albon": {
+      "name": "Alexander Albon",
+      "team": "williams",
+      "active": true,
+      "wiki": {
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Alex_Albon_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_%28028A8626%29_%28cropped%29.jpg/500px-Alex_Albon_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_%28028A8626%29_%28cropped%29.jpg",
+        "crop": [
+          0,
+          0.1635,
+          0.8827,
+          0.6617
+        ],
+        "credit": "Yu Chu Chin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Alex_Albon_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_(028A8626)_(cropped).jpg",
+        "date": "2026-03"
+      },
+      "f1": {
+        "img": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/A/ALEALB01_Alexander_Albon/alealb01.png.transform/3col/image.png",
+        "crop": [
+          0.0767,
+          0.0854,
+          0.7885,
+          0.7885
+        ]
+      }
+    },
+    "tsunoda": {
+      "name": "Yuki Tsunoda",
+      "team": "rb",
+      "active": false,
+      "wiki": {
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Yuki_Tsunoda_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_%28028A8096%29.jpg/500px-Yuki_Tsunoda_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_%28028A8096%29.jpg",
+        "crop": [
+          0,
+          0.2264,
+          1,
+          0.6667
+        ],
+        "credit": "Yu Chu Chin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Yuki_Tsunoda_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_(028A8096).jpg",
+        "date": "2026-03"
+      },
+      "f1": {
+        "img": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/Y/YUKTSU01_Yuki_Tsunoda/yuktsu01.png.transform/3col/image.png",
+        "crop": [
+          0.0995,
+          0.1119,
+          0.6868,
+          0.6868
+        ]
+      }
+    },
+    "stroll": {
+      "name": "Lance Stroll",
+      "team": "aston_martin",
+      "active": true,
+      "wiki": {
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/2025_Japan_GP_-_Aston_Martin_-_Lance_Stroll_-_Fanzone_Stage_%28cropped%29.jpg/500px-2025_Japan_GP_-_Aston_Martin_-_Lance_Stroll_-_Fanzone_Stage_%28cropped%29.jpg",
+        "crop": [
+          0.2298,
+          0.106,
+          0.5007,
+          0.3961
+        ],
+        "credit": "Liauzh",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:2025_Japan_GP_-_Aston_Martin_-_Lance_Stroll_-_Fanzone_Stage_(cropped).jpg",
+        "date": "2025-04"
+      },
+      "f1": {
+        "img": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/L/LANSTR01_Lance_Stroll/lanstr01.png.transform/3col/image.png",
+        "crop": [
+          0.0916,
+          0.1269,
+          0.7166,
+          0.7166
+        ]
+      }
+    },
+    "bottas": {
+      "name": "Valtteri Bottas",
+      "team": "cadillac",
+      "active": true,
+      "wiki": {
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Valtteri_Bottas_at_the_2026_Adelaide_Motorsport_Festival_%28028A7556%29.jpg/500px-Valtteri_Bottas_at_the_2026_Adelaide_Motorsport_Festival_%28028A7556%29.jpg",
+        "crop": [
+          0,
+          0.2279,
+          1,
+          0.6667
+        ],
+        "credit": "Yu Chu Chin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Valtteri_Bottas_at_the_2026_Adelaide_Motorsport_Festival_(028A7556).jpg",
+        "date": "2026-03"
+      },
+      "f1": {
+        "img": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/V/VALBOT01_Valtteri_Bottas/valbot01.png.transform/3col/image.png",
+        "crop": [
+          0.0554,
+          0.0943,
+          0.7618,
+          0.7618
+        ]
+      }
+    },
+    "perez": {
+      "name": "Sergio Pérez",
+      "team": "cadillac",
+      "active": true,
+      "f1": {
+        "img": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/S/SERPER01_Sergio_Perez/serper01.png.transform/3col/image.png",
+        "crop": [
+          0.0764,
+          0.1153,
+          0.7556,
+          0.7556
+        ]
+      }
+    }
+  },
+  "teams": {
+    "mercedes": {
+      "name": "Mercedes-AMG Petronas",
+      "logo": {
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Mercedes-AMG_Petronas_F1_Team_logo_%282026%29.svg/500px-Mercedes-AMG_Petronas_F1_Team_logo_%282026%29.svg.png",
+        "credit": "Mercedes-AMG Petronas F1 Team",
+        "licence": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Mercedes-AMG_Petronas_F1_Team_logo_(2026).svg",
+        "dark": true
+      }
+    },
+    "ferrari": {
+      "name": "Scuderia Ferrari",
+      "logo": {
+        "img": "https://upload.wikimedia.org/wikipedia/en/thumb/d/df/Scuderia_Ferrari_HP_logo_24.svg/500px-Scuderia_Ferrari_HP_logo_24.svg.png",
+        "credit": "Team / trademark owner (via Wikipedia)",
+        "licence": "Non-free (fair use, en.wikipedia)",
+        "page": "https://en.wikipedia.org/wiki/File:Scuderia_Ferrari_HP_logo_24.svg",
+        "dark": false
+      }
+    },
+    "red_bull": {
+      "name": "Red Bull Racing",
+      "logo": {
+        "img": "https://upload.wikimedia.org/wikipedia/en/thumb/f/fa/Red_Bull_Racing_Logo_2026.svg/500px-Red_Bull_Racing_Logo_2026.svg.png",
+        "credit": "Team / trademark owner (via Wikipedia)",
+        "licence": "Non-free (fair use, en.wikipedia)",
+        "page": "https://en.wikipedia.org/wiki/File:Red_Bull_Racing_Logo_2026.svg",
+        "dark": true
+      }
+    },
+    "mclaren": {
+      "name": "McLaren",
+      "logo": {
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/McLaren_Speedmark.svg/500px-McLaren_Speedmark.svg.png",
+        "credit": "Ved havet",
+        "licence": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:McLaren_Speedmark.svg",
+        "dark": true
+      }
+    },
+    "rb": {
+      "name": "Racing Bulls",
+      "logo": {
+        "img": "https://upload.wikimedia.org/wikipedia/en/thumb/2/2b/VCARB_F1_logo.svg/500px-VCARB_F1_logo.svg.png",
+        "credit": "Team / trademark owner (via Wikipedia)",
+        "licence": "Non-free (fair use, en.wikipedia)",
+        "page": "https://en.wikipedia.org/wiki/File:VCARB_F1_logo.svg",
+        "dark": true
+      }
+    },
+    "alpine": {
+      "name": "Alpine",
+      "logo": {
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/BWT_Alpine_F1_Team_Logo.png/500px-BWT_Alpine_F1_Team_Logo.png",
+        "credit": "Unknown authorUnknown author",
+        "licence": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:BWT_Alpine_F1_Team_Logo.png",
+        "dark": false
+      }
+    },
+    "haas": {
+      "name": "Haas",
+      "logo": {
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/TGR_Haas_F1_Team_Logo_%282026%29.svg/500px-TGR_Haas_F1_Team_Logo_%282026%29.svg.png",
+        "credit": "Haas F1 Team",
+        "licence": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:TGR_Haas_F1_Team_Logo_(2026).svg",
+        "dark": true
+      }
+    },
+    "audi": {
+      "name": "Audi",
+      "logo": {
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Audif1.com_logo17_%28cropped%29.svg/500px-Audif1.com_logo17_%28cropped%29.svg.png",
+        "credit": "Audi Revolut F1 Team / Sauber Motorsports AG",
+        "licence": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Audif1.com_logo17_(cropped).svg",
+        "dark": true
+      }
+    },
+    "williams": {
+      "name": "Williams",
+      "logo": {
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Atlassian_Williams_F1_Team_logo.svg/500px-Atlassian_Williams_F1_Team_logo.svg.png",
+        "credit": "Atlassian Williams F1 Team",
+        "licence": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Atlassian_Williams_F1_Team_logo.svg",
+        "dark": true
+      }
+    },
+    "aston_martin": {
+      "name": "Aston Martin",
+      "logo": {
+        "img": "https://upload.wikimedia.org/wikipedia/en/1/15/Aston_Martin_Aramco_2024_logo.png",
+        "credit": "Team / trademark owner (via Wikipedia)",
+        "licence": "Non-free (fair use, en.wikipedia)",
+        "page": "https://en.wikipedia.org/wiki/File:Aston_Martin_Aramco_2024_logo.png",
+        "dark": true
+      }
+    },
+    "cadillac": {
+      "name": "Cadillac",
+      "logo": {
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Cadillac_Formula_1_Team_logo.png/500px-Cadillac_Formula_1_Team_logo.png",
+        "credit": "TedNauru",
+        "licence": "CC0",
+        "page": "https://commons.wikimedia.org/wiki/File:Cadillac_Formula_1_Team_logo.png",
+        "dark": true
+      }
+    }
+  }
+}

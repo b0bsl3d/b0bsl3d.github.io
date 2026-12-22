@@ -1,0 +1,355 @@
+# 2026 straight-mode zones, overtake points and sector lengths, copied by hand from the FIA Formula 1
+# Race Director's "Competition Notes - Circuit Map" PDF of each event (fia.com, event documents).
+# The maps are (c) Formula One World Championship Limited; only these facts are copied, not the drawings.
+#
+# Keyed by Jolpica circuitId. One entry per circuit: the latest map version of its 2026 event.
+# Positions are written as printed on the map:
+#   "<m>m after T<n>", "<m>m before T<n>", "Entry T<n>", "Exit T<n>" / "T<n> Exit" / "Exit of T<n>",
+#   "Apex T<n>", "Mid-T<n>", "T<n>", "<m>m after T<n>-entry", "<m>m before T<n> exit".
+#   Anything after " / " (e.g. "/ Pit Exit") is a note and is ignored by the build.
+# straight_mode rows are [zone, normal-grip activation, low-grip activation]; "n/a" = not used.
+# sectors_km and length_km give the sector splits; sector_markers (where the map places S1 and S2) are a
+#   cross-check. sectors_from: openf1 makes the build use OpenF1 timing instead, where the printed
+#   lengths are inconsistent with the map's own markers.
+# corner_label_size: font size of the blue corner numbers on the map page (for the PDF corner check
+#   and for circuits that MultiViewer doesn't cover); corner_labels_manual: [x, y] in PDF points for
+#   corner numbers the PDF merges into one text run (read off the rendered map).
+#
+# To update after a map revision: replace the entry's values and map/version, then rerun
+#   build_track_details.py fetch and build (see README.md).
+season: 2026
+events:
+  albert_park:
+    event: Australian Grand Prix
+    map: https://www.fia.com/system/files/decision-document/2026_australian_grand_prix_-_competition_notes_-_circuit_map_pit_lane_drawing_emergency_exits_map_and_quarantine_zone.pdf
+    version: 2, issued 03.03.26
+    length_km: 5.278
+    sectors_km: [1.753, 1.413, 2.112]
+    sector_markers: [120m before T6, 140m before T9]   # "INTERMEDIATE 1 [S1]" and "INTERMEDIATE 2 [S2]" on the map
+    overtake: {detection: 15m after T13, activation: Entry T14}
+    straight_mode:
+      - [A1, 50m after T14, 100m after T14]
+      - [A2, 20m after T2, 45m after T2]
+      - [A3, 85m after T5, 125m after T5]
+      - [A4, 35m after T8, n/a]
+      - [A5, 60m after T10, n/a]
+    corner_label_size: 10.44
+
+  shanghai:
+    event: Chinese Grand Prix
+    map: https://www.fia.com/system/files/decision-document/2026_chinese_grand_prix_-_competition_notes_-_circuit_map_pit_lane_drawing_emergency_exits_map_battery_containment_area_and_red_zone.pdf
+    version: 4, issued 11.03.26
+    length_km: 5.451
+    sectors_km: [1.430, 1.569, 2.452]
+    sector_markers: [150m before T6, 145m before T11]   # "INTERMEDIATE 1 [S1]" and "INTERMEDIATE 2 [S2]" on the map
+    overtake: {detection: Entry T16, activation: 100m after T16}
+    straight_mode:
+      - [A1, 100m after T16, 150m after T16]
+      - [A2, 60m after T4, 100m after T4]
+      - [A3, 100m after T10, 140m after T10]
+      - [A4, 60m after T13, 130m after T13]
+      - [A5, n/a, n/a]
+    corner_label_size: 10.92
+
+  suzuka:
+    event: Japanese Grand Prix
+    map: https://www.fia.com/system/files/decision-document/2026_japanese_grand_prix_-_competition_notes_-_circuit_map_pit_lane_drawing_emergency_exits_map_battery_containment_area_and_red_zone.pdf
+    version: 3, issued 25.03.26
+    length_km: 5.807
+    sectors_km: [2.184, 2.526, 1.097]
+    sector_markers: [110m before T8, 270m before T15]   # "INTERMEDIATE 1 [S1]" and "INTERMEDIATE 2 [S2]" on the map
+    overtake: {detection: Exit T17, activation: Apex T18}
+    straight_mode:
+      - [A1, Exit T18, 100m after T18]
+      - [A2, Exit T14, 70m after T14]
+      - [A3, n/a, n/a]
+      - [A4, n/a, n/a]
+      - [A5, n/a, n/a]
+    corner_label_size: 10.8
+
+  miami:
+    event: Miami Grand Prix
+    map: https://www.fia.com/system/files/decision-document/2026_miami_grand_prix_-_competition_notes_-_circuit_map_pit_lane_drawing_emergency_exits_map_and_red_zone.pdf
+    version: 5, issued 30.04.26
+    length_km: 5.412
+    sectors_km: [1.866, 1.730, 1.816]
+    sector_markers: [110m after T8, 70m after T16]   # "INTERMEDIATE 1 [S1]" and "INTERMEDIATE 2 [S2]" on the map
+    overtake: {detection: 20m after T17, activation: 10m after T18}
+    straight_mode:
+      - [A1, Exit T19, 70m after T19]
+      - [A2, 165m after T8, n/a]
+      - [A3, 90m after T16, 150m after T16]
+    corner_label_size: 10.38
+
+  villeneuve:
+    event: Canadian Grand Prix
+    map: https://www.fia.com/system/files/decision-document/2026_canadian_grand_prix_-_competition_notes_-_circuit_map_v2.pdf
+    version: 3, issued 22.05.26 (Circuit Map V2)
+    length_km: 4.361
+    sectors_km: [1.092, 1.396, 1.873]
+    sector_markers: [150m before T6, 190m before T10]   # "INTERMEDIATE 1 [S1]" and "INTERMEDIATE 2 [S2]" on the map
+    overtake: {detection: Entry T13, activation: 70m after T14}
+    straight_mode:
+      - [A1, 100m after T14, 160m after T14]
+      - [A2, 50m after T7, 110m after T7]
+      - [A3, 60m after T9, n/a]
+      - [A4, 30m after T11, 120m after T11]
+    corner_label_size: 8.88
+
+  monaco:
+    event: Monaco Grand Prix
+    map: https://www.fia.com/system/files/decision-document/2026_monaco_grand_prix_-_competition_notes_-_circuit_map_pit_lane_drawing_emergency_exits_map_and_red_zone.pdf
+    version: 2, issued 31.05.26
+    length_km: 3.337
+    sectors_km: [1.051, 1.419, 0.867]
+    sector_markers: [60m before T5, 70m before T13]   # "INTERMEDIATE 1 [S1]" and "INTERMEDIATE 2 [S2]" on the map
+    overtake: {detection: 80m after T16, activation: 40m after T18}
+    straight_mode: []        # the map says N/A: no straight-mode zone at Monaco
+    corner_label_size: 9.24
+
+  catalunya:
+    event: Barcelona-Catalunya Grand Prix
+    map: https://www.fia.com/system/files/decision-document/2026_barcelona-catalunya_grand_prix_-_competition_notes_-_circuit_map_pit_lane_drawing_and_emergency_exits_map.pdf
+    version: 1, issued 21.05.26
+    length_km: 4.657
+    sectors_km: [1.619, 1.765, 1.273]
+    sector_markers: [50m before T4, 90m before T10]   # "INTERMEDIATE 1 [S1]" and "INTERMEDIATE 2 [S2]" on the map
+    overtake: {detection: Apex T13, activation: Entry T14}
+    straight_mode:
+      - [A1, 45m after T14, 85m after T14]
+      - [A2, 40m before T3 exit, T3 exit]
+      - [A3, 90m after T5, 90m after T5]
+      - [A4, 40m after T9, 90m after T9]
+      - [A5, n/a, n/a]
+    corner_label_size: 11.88
+
+  red_bull_ring:
+    event: Austrian Grand Prix
+    map: https://www.fia.com/system/files/decision-document/2026_austrian_grand_prix_-_competition_notes_-_circuit_map_pit_lane_drawing_emergency_exits_map_and_red_zone.pdf
+    version: 3, issued 22.06.26
+    length_km: 4.326
+    sectors_km: [1.215, 1.697, 1.414]
+    sector_markers: [170m before T3, 60m before T7]   # "INTERMEDIATE 1 [S1]" and "INTERMEDIATE 2 [S2]" on the map
+    overtake: {detection: 50m before T10, activation: 110m after T10}
+    straight_mode:
+      - [A1, 110m after T10, 160m after T10]
+      - [A2, 110m after T1, 170m after T1]
+      - [A3, 90m after T3, 160m after T3]
+      - [A4, 10m after T8, 60m after T8]
+    corner_label_size: 12.3
+
+  silverstone:
+    event: British Grand Prix
+    map: https://www.fia.com/system/files/decision-document/2026_british_grand_prix_-_competition_notes_-_circuit_map_pit_lane_drawing_emergency_exits_map_and_red_zone.pdf
+    version: 2, issued 30.06.26
+    length_km: 5.891
+    sectors_km: [1.823, 2.464, 1.604]
+    sector_markers: [110m before T6, 50m after T14]   # "INTERMEDIATE 1 [S1]" and "INTERMEDIATE 2 [S2]" on the map
+    overtake: {detection: Exit of T17, activation: 95m after T17}
+    straight_mode:
+      - [A1, 65m after T18, 115m after T18]
+      - [A2, 55m after T5, 115m after T5]
+      - [A3, 155m after T7, n/a]
+      - [A4, 65m after T14, 125m after T14]
+    corner_label_size: 10.68
+
+  spa:
+    event: Belgian Grand Prix
+    map: https://www.fia.com/system/files/decision-document/2026_belgian_grand_prix_-_competition_notes_-_circuit_map_pit_lane_drawing_emergency_exits_map_and_red_zone.pdf
+    version: 4, issued 16.07.26
+    length_km: 7.004
+    sectors_km: [2.254, 2.820, 1.930]
+    sector_markers: [150m before T5, 50m before T15]   # "INTERMEDIATE 1 [S1]" and "INTERMEDIATE 2 [S2]" on the map
+    overtake: {detection: Entry T19, activation: 130m after T19}
+    straight_mode:
+      - [A1, 190m after T19, 240m after T19]
+      - [A2, 140m after T1, 195m after T1]
+      - [A3, 60m after T4, 360m after T4]
+      - [A4, 140m after T15, 190m after T15]
+      - [A5, 80m after T17, 110m after T17]
+    corner_label_size: 9.24
+
+  hungaroring:
+    event: Hungarian Grand Prix
+    map: https://www.fia.com/system/files/decision-document/2026_hungarian_grand_prix_-_competition_notes_-_circuit_map_pit_lane_drawing_emergency_exits_map_and_red_zone.pdf
+    version: 2, issued 21.07.26
+    length_km: 4.381
+    sectors_km: [1.736, 1.542, 1.103]
+    sector_markers: [85m before T4, 100m after T11]   # "INTERMEDIATE 1 [S1]" and "INTERMEDIATE 2 [S2]" on the map
+    overtake: {detection: Entry T14, activation: 30m before T14-exit}
+    straight_mode:
+      - [A1, 40m after T14, 100m after T14]
+      - [A2, 30m after T1A-entry, 100m after T1A-entry]
+      - [A3, 50m after T3, 80m after T3]
+      - [A4, 60m after T11, 90m after T11]
+    corner_label_size: 11.16
+
+  zandvoort:
+    event: Dutch Grand Prix
+    map: https://www.fia.com/system/files/decision-document/2026_dutch_grand_prix_-_competition_notes_-_circuit_map_pit_lane_drawing_and_emergency_exits_map.pdf
+    version: 2, issued 17.08.26
+    length_km: 4.259
+    sectors_km: [1.483, 1.452, 1.324]
+    sector_markers: [110m before T7, 150m before T11]   # "INTERMEDIATE 1 [S1]" and "INTERMEDIATE 2 [S2]" on the map
+    overtake: {detection: 10m before T13, activation: 45m after T14-entry}
+    straight_mode:
+      - [A1, 20m after T14, 80m after T14]
+      - [A2, 50m after T10, 120m after T10]
+    corner_label_size: 13.32
+
+  monza:
+    event: Italian Grand Prix
+    map: https://www.fia.com/system/files/decision-document/2026_italian_grand_prix_-_competition_notes_-_circuit_map_pit_lane_drawing_emergency_exits_map_and_red_zone.pdf
+    version: 2, issued 03.09.26
+    length_km: 5.793
+    sectors_km: [1.909, 1.823, 2.061]
+    sector_markers: [230m before T4, 210m before T8]   # "INTERMEDIATE 1 [S1]" and "INTERMEDIATE 2 [S2]" on the map
+    overtake: {detection: Entry T11, activation: T11}
+    straight_mode:
+      - [A1, 30m after T11 / Pit Exit, 100m after T11 / Pit Exit]
+      - [A2, 70m after T3, 110m after T3]
+      - [A3, 170m after T7, 230m after T7]
+      - [A4, 130m after T10, 180m after T10]
+    corner_label_size: 8.82
+
+  madring:
+    event: Spanish Grand Prix
+    map: https://www.fia.com/system/files/decision-document/2026_spanish_grand_prix_-_competition_notes_-_circuit_map_pit_lane_drawing_and_emergency_exits_map.pdf
+    version: 3, issued 10.09.26
+    length_km: 5.414
+    sectors_km: [1.839, 2.049, 1.526]
+    sector_markers: [85m before T7, 40m before T16]   # "INTERMEDIATE 1 [S1]" and "INTERMEDIATE 2 [S2]" on the map
+    overtake: {detection: Entry T22, activation: 20m after T22}
+    straight_mode:
+      - [A1, 100m after T22, 130m after T22]
+      - [A2, 40m after T3, 90m after T3]
+    corner_label_size: 6.06
+
+  baku:
+    event: Azerbaijan Grand Prix
+    map: https://www.fia.com/system/files/decision-document/2026_azerbaijan_grand_prix_-_competition_notes_-_circuit_map_pit_lane_drawing_emergency_exits_map_and_red_zone.pdf
+    version: 2, issued 15.09.26
+    length_km: 6.003
+    sectors_km: [2.033, 2.025, 1.945]
+    sector_markers: [45m before T5, 55m before T16]   # "INTERMEDIATE 1 [S1]" and "INTERMEDIATE 2 [S2]" on the map
+    overtake: {detection: 90m after T16, activation: 20m before T17}
+    straight_mode:
+      - [A1, 45m after T19, 45m after T20]
+      - [A2, 110m after T2, 160m after T2]
+    corner_label_size: 8.88
+
+  sepang:
+    event: Bahrain Grand Prix in Malaysia
+    map: https://www.fia.com/system/files/decision-document/2026_bahrain_grand_prix_in_malaysia_-_competition_notes_-_circuit_map_pit_lane_drawing_emergency_exits_map_and_red_zone.pdf
+    version: 4, issued 01.10.2026
+    length_km: 5.543
+    sectors_km: [1.435, 1.839, 2.269]
+    sector_markers: [145m before T4, Entry T10]   # "INTERMEDIATE 1 [S1]" and "INTERMEDIATE 2 [S2]" on the map
+    overtake: {detection: 45m before T15 Exit, activation: T15 Exit}
+    straight_mode:
+      - [A1, 65m after T15, 85m after T15]
+      - [A2, 10m after T3, 50m after T3]
+      - [A3, 65m after T8, 95m after T8]
+      - [A4, 65m after T14, 80m after T14]
+    corner_label_size: 12.0
+    corner_labels_manual: {"1": [55.1, 368.5], "2": [97, 372], "7": [528.8, 332.3], "15": [485, 336]}
+
+  marina_bay:
+    event: Singapore Grand Prix
+    map: https://www.fia.com/system/files/decision-document/2026_singapore_grand_prix_-_competition_notes_-_circuit_map_pit_lane_drawing_and_emergency_exits_map.pdf
+    version: 2, issued 07.10.26
+    length_km: 4.927
+    sectors_km: [1.639, 1.782, 1.506]
+    sector_markers: [150m before T7, 140m before T14]   # "INTERMEDIATE 1 [S1]" and "INTERMEDIATE 2 [S2]" on the map
+    overtake: {detection: Entry T17, activation: 30m after T17}
+    straight_mode:
+      - [A1, 30m after T19, 90m after T19]
+      - [A2, 50m after T5, n/a]
+      - [A3, 70m after T9, 120m after T9]
+      - [A4, 115m after T13, 165m after T13]
+      - [A5, 70m after T15, 90m after T15]
+    corner_label_size: 10.98
+
+  americas:
+    event: United States Grand Prix
+    map: https://www.fia.com/system/files/decision-document/2026_united_states_grand_prix_-_competition_notes_-_circuit_map_pit_lane_drawing_and_emergency_exits_map.pdf
+    version: 1, issued 07.10.26
+    length_km: 5.513
+    sectors_km: [1.658, 1.941, 1.914]
+    sector_markers: [65m before T7, 65m before T13]   # "INTERMEDIATE 1 [S1]" and "INTERMEDIATE 2 [S2]" on the map
+    overtake: {detection: 30m after T20, activation: 120m after T20}
+    straight_mode:
+      - [A1, 120m after T20 / Pit Exit, 180m after T20 / Pit Exit]
+      - [A2, 110m after T11, 180m after T11]
+    corner_label_size: 9.24
+
+  rodriguez:
+    event: Mexico City Grand Prix
+    map: https://www.fia.com/system/files/decision-document/2026_mexico_city_grand_prix_-_competition_notes_-_circuit_map_pit_lane_drawing_and_emergency_exits_map.pdf
+    version: 1, issued 22.10.26
+    length_km: 4.304
+    sectors_km: [1.914, 1.494, 0.896]
+    sector_markers: [135m before T4, 240m before T12]   # "INTERMEDIATE 1 [S1]" and "INTERMEDIATE 2 [S2]" on the map
+    overtake: {detection: Mid-T15, activation: Mid-T17}
+    straight_mode:
+      - [A1, 70m after T17 / Pit Exit, 150m after T17 / Pit Exit]
+      - [A2, 150m after T3, 230m after T3]
+      - [A3, 70m after T11, 150m after T11]
+    corner_label_size: 11.16
+
+  interlagos:
+    event: São Paulo Grand Prix
+    map: https://www.fia.com/system/files/decision-document/2026_sao_paulo_grand_prix_-_competition_notes_-_circuit_map_pit_lane_drawing_emergency_exits_map_and_red_zone.pdf
+    version: 1, issued 26.10.26
+    length_km: 4.309
+    sectors_km: [1.236, 1.943, 1.130]
+    sector_markers: [170m before T4, 85m before T12]   # "INTERMEDIATE 1 [S1]" and "INTERMEDIATE 2 [S2]" on the map
+    overtake: {detection: 20m after T12, activation: 30m after T13}
+    straight_mode:
+      - [A1, 40m after T14, 40m before T15]
+      - [A2, 10m after T3 / Pit Exit, 60m after T3 / Pit Exit]
+    corner_label_size: 11.34
+
+  vegas:
+    event: Las Vegas Grand Prix
+    map: https://www.fia.com/system/files/decision-document/2026_las_vegas_grand_prix_-_competition_notes_-_circuit_map_pit_lane_drawing_emergency_exits_map_and_red_zone.pdf
+    version: 1, issued 14.11.26
+    length_km: 6.201
+    sectors_km: [1.693, 1.735, 2.773]
+    sector_markers: [90m after T5, 170m after T12]   # "INTERMEDIATE 1 [S1]" and "INTERMEDIATE 2 [S2]" on the map
+    overtake: {detection: Exit T16, activation: 40m after T16}
+    straight_mode:
+      - [A1, 40m after T4, 90m after T4]
+      - [A2, 110m after T12, 150m after T12]
+      - [A3, 45m after T16, 95m after T16]
+    corner_label_size: 7.08
+
+  losail:
+    event: Qatar Grand Prix
+    map: https://www.fia.com/system/files/decision-document/2026_qatar_grand_prix_-_competition_notes_-_circuit_map_pit_lane_drawing_emergency_exits_map_and_red_zone.pdf
+    version: 1, issued 24.11.26
+    length_km: 5.419
+    sectors_km: [2.073, 1.594, 1.752]
+    sector_markers: [80m before T6, 80m before T12]   # "INTERMEDIATE 1 [S1]" and "INTERMEDIATE 2 [S2]" on the map
+    overtake: {detection: Exit T16, activation: 40m after T16}
+    straight_mode:
+      - [A1, 40m after T16 / 10m after Pit Exit, 100m after T16 / 10m after Pit Exit]
+      - [A2, 60m after T3, 120m after T3]
+      - [A3, 70m after T10, n/a]
+      - [A4, 70m after T15, 110m after T15]
+    corner_label_size: 8.7
+
+  yas_marina:
+    event: Abu Dhabi Grand Prix
+    map: https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_competition_notes_-_circuit_map_pit_lane_drawing_emergency_exits_map_and_red_zone.pdf
+    version: 3, issued 29.11.26
+    length_km: 5.281
+    sectors_km: [1.203, 2.349, 1.729]
+    sector_markers: [205m before T5, 100m before T9]   # "INTERMEDIATE 1 [S1]" and "INTERMEDIATE 2 [S2]" on the map
+    overtake: {detection: Entry T16, activation: 75m after T16}
+    straight_mode:
+      - [A1, 70m after T16, 90m after T16]
+      - [A2, 75m before T4, n/a]
+      - [A3, 90m after T5, 140m after T5]
+      - [A4, 70m after T8 entry, 50m after T8]
+    corner_label_size: 8.58

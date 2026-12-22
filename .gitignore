@@ -1,0 +1,4 @@
+# Download caches and work folders of the f1-countdown build scripts
+f1-countdown/.work/
+__pycache__/
+.DS_Store
