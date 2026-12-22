@@ -116,5 +116,6 @@ Built by `build_people.py` (Jolpica standings + OpenF1 grid/headshots + Wikipedi
   - `f1`: formula1.com headshot via OpenF1 (`/3col/` = 319px; OpenF1's own `/1col/` is only 93px). F1's copyright, private use only. Lindblad only has F1's placeholder, so he has no `f1`.
   - Drivers with no usable recent Commons portrait have no `wiki` (Gasly, Pérez, Câmara, Hirakawa); they rely on `f1` (Câmara and Hirakawa have none at all and are not in the file).
 - `teams.<constructorId>.logo`: `img` (PNG, ~500px), `licence` ("Public domain"/CC0 from Commons, or "Non-free (fair use, en.wikipedia)" for Ferrari, Red Bull, Racing Bulls, Aston Martin), `page`, `dark` (mostly dark logo: show on a light chip).
+- `teams.<constructorId>.f1`: the team's current logo from formula1.com (`common/f1/<season>/<slug>/<season><slug>logo.webp`, fetched as a 256 px PNG through media.formula1.com's transforms), in full colour, or in white for the four whose colour logo is black (Mercedes, Audi, Aston Martin, Cadillac). The teams' copyright; private use. Refresh just these with `python3 build_people.py --f1-logos`.
 - Racing Bulls logo is the older VCARB ("Visa Cash App RB") file; Wikipedia has no newer one.
 - Overrides (hand-picked Commons files) and the omit list are at the top of `build_people.py`.

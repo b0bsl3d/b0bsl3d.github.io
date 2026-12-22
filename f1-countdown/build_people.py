@@ -47,6 +47,10 @@ TEAM_LOGOS = {
     "aston_martin": ("Aston Martin Aramco 2024 logo.png", "Aston Martin"),
     "cadillac":     ("Cadillac Formula 1 Team logo.png", "Cadillac"),
 }
+# formula1.com's own team logos (white, current season), by constructorId -> the slug in its image paths.
+F1_TEAM_SLUG = {"mercedes": "mercedes", "ferrari": "ferrari", "red_bull": "redbullracing", "mclaren": "mclaren",
+                "rb": "racingbulls", "alpine": "alpine", "haas": "haasf1team", "audi": "audi", "williams": "williams",
+                "aston_martin": "astonmartin", "cadillac": "cadillac"}
 OPENF1_TEAM = {"McLaren": "mclaren", "Red Bull Racing": "red_bull", "Audi": "audi", "Alpine": "alpine",
                "Cadillac": "cadillac", "Mercedes": "mercedes", "Aston Martin": "aston_martin",
                "Ferrari": "ferrari", "Williams": "williams", "Racing Bulls": "rb", "Haas F1 Team": "haas"}
@@ -208,16 +212,47 @@ def main():
             "licence": "Non-free (fair use, en.wikipedia)" if nonfree else m["licence"], "page": m["page"],
             "dark": logo_is_dark(path)}}
 
+    add_f1_logos(teams)
     out = {"note": ("Links only; the app downloads each image from its original host and caches it. "
                     "wiki.* = Wikimedia Commons photos (credit/licence/page given; CC BY-SA needs attribution + share-alike, crop = derivative). "
                     "f1.* = formula1.com headshots via OpenF1 (F1 copyright, private use). "
                     "crop = [x,y,w,h] fractions of the downloaded image, top-left origin, square in pixels. "
                     "teams.*.logo: Commons public-domain/CC0 where possible, else en.wikipedia non-free (fair use) - private use only. "
+                    "teams.*.f1: the team's current full-colour logo from formula1.com (the team's copyright, private use). "
                     "dark=true means a mostly dark logo: show it on a light chip. 'active' = on the final 2026 race grid."),
            "generated": time.strftime("%Y-%m-%d"), "drivers": drivers, "teams": teams}
     json.dump(out, open(os.path.join(HERE, "people.json"), "w"), ensure_ascii=False, indent=2)
     print("wrote people.json:", len(drivers), "drivers,", len(teams), "teams")
     contact_sheet(out)
+
+# near-black marks (checked by eye on #121214): need a light chip on dark backgrounds
+# Teams whose formula1.com colour logo is black: on the app's dark carbon they take F1's white version instead,
+# as formula1.com itself shows them on dark (checked by eye).
+F1_LOGO_WHITE_ON_DARK = {"mercedes", "audi", "aston_martin", "cadillac"}
+
+def f1_team_logos():
+    """formula1.com's full-colour team logos (2026<slug>logo.webp; the *logowhite files are the teams-page white ones), as 256 px PNGs: {constructorId: url}."""
+    page = fetch("https://www.formula1.com/en/teams").decode("utf-8", "replace")
+    found = {}
+    for m in re.finditer(r"https://media\.formula1\.com/image/upload/[^\"'\s]*?/(v\d+)/common/f1/(\d{4})/([a-z0-9]+)/\2\3logo(?:white)?\.webp", page):
+        version, year, slug = m.groups()
+        if slug not in found or year > found[slug][1]:
+            found[slug] = (version, year)
+    out = {}
+    for tid, slug in F1_TEAM_SLUG.items():
+        if slug not in found: print("no formula1.com logo for", tid); continue
+        version, year = found[slug]
+        kind = "logowhite" if tid in F1_LOGO_WHITE_ON_DARK else "logo"
+        url = f"https://media.formula1.com/image/upload/c_fit,w_256,h_256/f_png/q_auto/{version}/common/f1/{year}/{slug}/{year}{slug}{kind}.webp"
+        if cache(url, f"f1logo_{tid}.png"): out[tid] = url
+        else: print("formula1.com logo download failed", tid)
+    return out
+
+def add_f1_logos(teams):
+    for tid, url in f1_team_logos().items():
+        team = teams.setdefault(tid, {"name": TEAM_LOGOS.get(tid, (None, tid))[1]})
+        team["f1"] = {"img": url, "credit": "the team, via formula1.com", "licence": "© the team (private use)",
+                      "page": "https://www.formula1.com/en/teams", "dark": False}
 
 def logo_is_dark(path):
     from PIL import Image
@@ -264,5 +299,20 @@ def contact_sheet(out):
     sheet.save(os.path.join(WORK, "people-contact-sheet.png"))
     print("contact sheet written")
 
+def f1_logos_only():
+    """`python3 build_people.py --f1-logos`: add or refresh formula1.com's team logos in people.json, nothing else."""
+    path = os.path.join(HERE, "people.json")
+    data = json.load(open(path))
+    add_f1_logos(data["teams"])
+    note = data.get("note", "")
+    extra = ("teams.*.f1: the team's current full-colour logo from formula1.com, or its white one where the colour logo "
+             "is black (Mercedes, Audi, Aston Martin, Cadillac) (the team's copyright, private use). ")
+    note = note.replace(extra.replace("full-colour", "white"), "")
+    if extra not in note: note = note.replace("dark=true", extra + "dark=true", 1)
+    data["note"] = note
+    json.dump(data, open(path, "w"), ensure_ascii=False, indent=2)
+    print("added formula1.com logos for", sum("f1" in t for t in data["teams"].values()), "teams")
+
 if __name__ == "__main__":
-    main()
+    if "--f1-logos" in sys.argv: f1_logos_only()
+    else: main()

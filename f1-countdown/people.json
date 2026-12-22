@@ -1,5 +1,5 @@
 {
-  "note": "Links only; the app downloads each image from its original host and caches it. wiki.* = Wikimedia Commons photos (credit/licence/page given; CC BY-SA needs attribution + share-alike, crop = derivative). f1.* = formula1.com headshots via OpenF1 (F1 copyright, private use). crop = [x,y,w,h] fractions of the downloaded image, top-left origin, square in pixels. teams.*.logo: Commons public-domain/CC0 where possible, else en.wikipedia non-free (fair use) - private use only. dark=true means a mostly dark logo: show it on a light chip. 'active' = on the final 2026 race grid.",
+  "note": "Links only; the app downloads each image from its original host and caches it. wiki.* = Wikimedia Commons photos (credit/licence/page given; CC BY-SA needs attribution + share-alike, crop = derivative). f1.* = formula1.com headshots via OpenF1 (F1 copyright, private use). crop = [x,y,w,h] fractions of the downloaded image, top-left origin, square in pixels. teams.*.logo: Commons public-domain/CC0 where possible, else en.wikipedia non-free (fair use) - private use only. teams.*.f1: the team's current full-colour logo from formula1.com (the team's copyright, private use). teams.*.f1: the team's current full-colour logo from formula1.com, or its white one where the colour logo is black (Mercedes, Audi, Aston Martin, Cadillac) (the team's copyright, private use). dark=true means a mostly dark logo: show it on a light chip. 'active' = on the final 2026 race grid.",
   "generated": "2026-12-22",
   "drivers": {
     "antonelli": {
@@ -619,6 +619,13 @@
         "licence": "Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:Mercedes-AMG_Petronas_F1_Team_logo_(2026).svg",
         "dark": true
+      },
+      "f1": {
+        "img": "https://media.formula1.com/image/upload/c_fit,w_256,h_256/f_png/q_auto/v1740000001/common/f1/2026/mercedes/2026mercedeslogowhite.webp",
+        "credit": "the team, via formula1.com",
+        "licence": "© the team (private use)",
+        "page": "https://www.formula1.com/en/teams",
+        "dark": false
       }
     },
     "ferrari": {
@@ -628,6 +635,13 @@
         "credit": "Team / trademark owner (via Wikipedia)",
         "licence": "Non-free (fair use, en.wikipedia)",
         "page": "https://en.wikipedia.org/wiki/File:Scuderia_Ferrari_HP_logo_24.svg",
+        "dark": false
+      },
+      "f1": {
+        "img": "https://media.formula1.com/image/upload/c_fit,w_256,h_256/f_png/q_auto/v1740000001/common/f1/2026/ferrari/2026ferrarilogo.webp",
+        "credit": "the team, via formula1.com",
+        "licence": "© the team (private use)",
+        "page": "https://www.formula1.com/en/teams",
         "dark": false
       }
     },
@@ -639,6 +653,13 @@
         "licence": "Non-free (fair use, en.wikipedia)",
         "page": "https://en.wikipedia.org/wiki/File:Red_Bull_Racing_Logo_2026.svg",
         "dark": true
+      },
+      "f1": {
+        "img": "https://media.formula1.com/image/upload/c_fit,w_256,h_256/f_png/q_auto/v1740000001/common/f1/2026/redbullracing/2026redbullracinglogo.webp",
+        "credit": "the team, via formula1.com",
+        "licence": "© the team (private use)",
+        "page": "https://www.formula1.com/en/teams",
+        "dark": false
       }
     },
     "mclaren": {
@@ -649,6 +670,13 @@
         "licence": "Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:McLaren_Speedmark.svg",
         "dark": true
+      },
+      "f1": {
+        "img": "https://media.formula1.com/image/upload/c_fit,w_256,h_256/f_png/q_auto/v1740000001/common/f1/2026/mclaren/2026mclarenlogo.webp",
+        "credit": "the team, via formula1.com",
+        "licence": "© the team (private use)",
+        "page": "https://www.formula1.com/en/teams",
+        "dark": false
       }
     },
     "rb": {
@@ -659,6 +687,13 @@
         "licence": "Non-free (fair use, en.wikipedia)",
         "page": "https://en.wikipedia.org/wiki/File:VCARB_F1_logo.svg",
         "dark": true
+      },
+      "f1": {
+        "img": "https://media.formula1.com/image/upload/c_fit,w_256,h_256/f_png/q_auto/v1740000001/common/f1/2026/racingbulls/2026racingbullslogo.webp",
+        "credit": "the team, via formula1.com",
+        "licence": "© the team (private use)",
+        "page": "https://www.formula1.com/en/teams",
+        "dark": false
       }
     },
     "alpine": {
@@ -668,6 +703,13 @@
         "credit": "Unknown authorUnknown author",
         "licence": "Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:BWT_Alpine_F1_Team_Logo.png",
+        "dark": false
+      },
+      "f1": {
+        "img": "https://media.formula1.com/image/upload/c_fit,w_256,h_256/f_png/q_auto/v1740000001/common/f1/2026/alpine/2026alpinelogo.webp",
+        "credit": "the team, via formula1.com",
+        "licence": "© the team (private use)",
+        "page": "https://www.formula1.com/en/teams",
         "dark": false
       }
     },
@@ -679,6 +721,13 @@
         "licence": "Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:TGR_Haas_F1_Team_Logo_(2026).svg",
         "dark": true
+      },
+      "f1": {
+        "img": "https://media.formula1.com/image/upload/c_fit,w_256,h_256/f_png/q_auto/v1740000001/common/f1/2026/haasf1team/2026haasf1teamlogo.webp",
+        "credit": "the team, via formula1.com",
+        "licence": "© the team (private use)",
+        "page": "https://www.formula1.com/en/teams",
+        "dark": false
       }
     },
     "audi": {
@@ -689,6 +738,13 @@
         "licence": "Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:Audif1.com_logo17_(cropped).svg",
         "dark": true
+      },
+      "f1": {
+        "img": "https://media.formula1.com/image/upload/c_fit,w_256,h_256/f_png/q_auto/v1740000001/common/f1/2026/audi/2026audilogowhite.webp",
+        "credit": "the team, via formula1.com",
+        "licence": "© the team (private use)",
+        "page": "https://www.formula1.com/en/teams",
+        "dark": false
       }
     },
     "williams": {
@@ -699,6 +755,13 @@
         "licence": "Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:Atlassian_Williams_F1_Team_logo.svg",
         "dark": true
+      },
+      "f1": {
+        "img": "https://media.formula1.com/image/upload/c_fit,w_256,h_256/f_png/q_auto/v1740000001/common/f1/2026/williams/2026williamslogo.webp",
+        "credit": "the team, via formula1.com",
+        "licence": "© the team (private use)",
+        "page": "https://www.formula1.com/en/teams",
+        "dark": false
       }
     },
     "aston_martin": {
@@ -709,6 +772,13 @@
         "licence": "Non-free (fair use, en.wikipedia)",
         "page": "https://en.wikipedia.org/wiki/File:Aston_Martin_Aramco_2024_logo.png",
         "dark": true
+      },
+      "f1": {
+        "img": "https://media.formula1.com/image/upload/c_fit,w_256,h_256/f_png/q_auto/v1740000001/common/f1/2026/astonmartin/2026astonmartinlogowhite.webp",
+        "credit": "the team, via formula1.com",
+        "licence": "© the team (private use)",
+        "page": "https://www.formula1.com/en/teams",
+        "dark": false
       }
     },
     "cadillac": {
@@ -719,6 +789,13 @@
         "licence": "CC0",
         "page": "https://commons.wikimedia.org/wiki/File:Cadillac_Formula_1_Team_logo.png",
         "dark": true
+      },
+      "f1": {
+        "img": "https://media.formula1.com/image/upload/c_fit,w_256,h_256/f_png/q_auto/v1740000001/common/f1/2026/cadillac/2026cadillaclogowhite.webp",
+        "credit": "the team, via formula1.com",
+        "licence": "© the team (private use)",
+        "page": "https://www.formula1.com/en/teams",
+        "dark": false
       }
     }
   }
