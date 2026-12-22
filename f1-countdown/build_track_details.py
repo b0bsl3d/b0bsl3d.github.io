@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""Circuit details for tracks.json: sector splits, corners, straight-mode or DRS zones and overtake points.
+"""Circuit details for tracks.json: sector splits, corners and their names, straight-mode or DRS zones, overtake
+points, a pole lap trace and circuit facts.
 
 Two steps, so the slow downloads happen once and the build can be rerun offline:
 
   fetch  downloads whatever is missing into a cache folder: bacinger/f1-circuits, MultiViewer v1 circuit data,
-         OpenF1 qualifying laps (a few fast laps per circuit: positions, brake and DRS channels) and the FIA
-         circuit-map PDFs named in the FIA file. About one request every two seconds.
-  build  works from the cache only. It builds the outlines exactly like build_tracks.py, then for each circuit
-         below reorders the outline (vertex 0 at the control line, vertices in the direction of travel), adds
-         "d" and writes tracks.json. With --qa it also draws one check picture per circuit.
+         OpenF1 qualifying (results, drivers, and a few fast laps per circuit including the top three
+         qualifiers': positions, speed, gear, throttle, brake, DRS), Jolpica race winners and first races, and
+         the FIA circuit-map PDFs named in the FIA file. About one request every two seconds.
+  build  works from the cache only. It builds the outlines like build_tracks.py (with map bounds "b"), then for
+         each circuit below reorders the outline (vertex 0 at the control line, vertices in the direction of
+         travel), adds "d" (with corner names from corner_names.yaml and facts from circuit_facts.yaml) and
+         writes tracks.json. With --qa it also draws one check picture per circuit.
 
   python3 build_track_details.py fetch --cache CACHE --fia fia_2026.yaml
   python3 build_track_details.py build --cache CACHE --fia fia_2026.yaml --out tracks.json [--qa QA_DIR]
@@ -42,7 +45,10 @@ CIRCUITS = {
     "interlagos": ("br-1940", 14, 2026), "vegas": ("us-2023", 152, 2026), "losail": ("qa-2004", 150, 2026),
     "yas_marina": ("ae-2009", 70, 2026), "portimao": ("pt-2008", 147, None), "istanbul": ("tr-2005", 59, None),
 }
+# Season whose race gives the lap count where 2026 has none (cancelled, or not on the 2026 calendar)
+FACTS_FALLBACK_YEARS = {"bahrain": 2025, "jeddah": 2025, "portimao": 2021, "istanbul": 2021}
 LAPS_PER_CIRCUIT = 4          # fastest qualifying lap of this many drivers
+LAP_SAMPLES = 240             # samples of the pole lap in d.lap
 M = 111_320.0                 # metres per degree of latitude
 UA = "f1-countdown-track-builder/1.0"
 PAUSE = 2.1                   # seconds between requests (OpenF1 allows 30 a minute without a key)
@@ -104,6 +110,47 @@ def pick_laps(laps, n=LAPS_PER_CIRCUIT):
         best.setdefault(l["driver_number"], l)
     return sorted(best.values(), key=lambda l: l["lap_duration"])[:n]
 
+def pole_lap(cache, year, key, position=1):
+    """The pole position lap (or position 2, 3...): {"lap": OpenF1 lap, "code": "RUS", "time": 72.578, "note": ...}.
+
+    Pole is position 1 of the qualifying result; its lap is the one whose time equals the official Q3 (or last) time, so a
+    faster lap that was deleted is skipped. If no lap matches, the driver's fastest lap is used and the note says so."""
+    d = openf1_paths(cache, year, key)
+    try:
+        res = json.load(open(os.path.join(d, "session_result.json")))
+        laps = json.load(open(os.path.join(d, "laps.json")))
+    except (OSError, ValueError):
+        return None
+    first = [r for r in res if r.get("position") == position]
+    if not first:
+        return None
+    r = first[0]
+    times = [t for t in (r.get("duration") or []) if t] if isinstance(r.get("duration"), list) else [r.get("duration")]
+    if not times:
+        return None
+    official = times[-1]
+    mine = [l for l in laps if l["driver_number"] == r["driver_number"] and l.get("lap_duration") and l.get("date_start")]
+    match = [l for l in mine if abs(l["lap_duration"] - official) < 0.0015]
+    note = ""
+    if match:
+        lap = match[0]
+        faster = [l for l in mine if l["lap_duration"] < official - 0.0015]
+        if faster:
+            note = f"faster lap {min(l['lap_duration'] for l in faster):.3f} not counted"
+    else:
+        lap = min(mine, key=lambda l: l["lap_duration"]) if mine else None
+        note = "no lap matches the official pole time"
+    if not lap:
+        return None
+    code = str(r["driver_number"])
+    try:
+        for dr in json.load(open(os.path.join(d, "drivers.json"))):
+            if dr.get("driver_number") == r["driver_number"] and dr.get("name_acronym"):
+                code = dr["name_acronym"]
+    except (OSError, ValueError):
+        pass
+    return {"lap": lap, "code": code, "time": official, "note": note, "position": position}
+
 def openf1_paths(cache, year, key):
     return os.path.join(cache, "openf1", f"{year}-{key}")
 
@@ -130,13 +177,28 @@ def fetch(args):
             print("  no qualifying session", file=sys.stderr); continue
         sk = sessions[-1]["session_key"]
         lp = openf1("laps", {"session_key": sk}, os.path.join(d, "laps.json"))
-        for lap in pick_laps(json.load(open(lp))):
+        openf1("session_result", {"session_key": sk}, os.path.join(d, "session_result.json"))
+        openf1("drivers", {"session_key": sk}, os.path.join(d, "drivers.json"))
+        wanted = pick_laps(json.load(open(lp)))
+        for position in (1, 2, 3):   # pole, plus fallbacks in case its telemetry has a hole
+            pole = pole_lap(cache, year, key, position)
+            if pole and all(l["lap_number"] != pole["lap"]["lap_number"] or l["driver_number"] != pole["lap"]["driver_number"] for l in wanted):
+                wanted.append(pole["lap"])
+        for lap in wanted:
             t0 = ts(lap["date_start"]); t1 = t0 + lap["lap_duration"]
             win = {"session_key": sk, "driver_number": lap["driver_number"],
                    "date>=": iso(t0 - 3), "date<=": iso(t1 + 3)}
             tag = f"{lap['driver_number']}_{lap['lap_number']}"
             openf1("location", win, os.path.join(d, f"location_{tag}.json"))
             openf1("car_data", win, os.path.join(d, f"car_{tag}.json"))
+    # Jolpica: race winners (laps run) and each circuit's first championship race
+    years = sorted({y for _, _, y in CIRCUITS.values() if y} | set(FACTS_FALLBACK_YEARS.values()))
+    for y in years:
+        get(f"https://api.jolpi.ca/ergast/f1/{y}/results/1/?format=json&limit=100", os.path.join(cache, "jolpica", f"winners_{y}.json"))
+    for cid in CIRCUITS:
+        if args.only and cid not in args.only.split(","):
+            continue
+        get(f"https://api.jolpi.ca/ergast/f1/circuits/{cid}/races/?format=json&limit=1", os.path.join(cache, "jolpica", f"first_{cid}.json"))
 
 
 # ---------------------------------------------------------------- geometry
@@ -164,6 +226,28 @@ class Ring:
             i = d.argmin(1); r = np.arange(len(chunk))
             out_s.append(self.cum[i] + t[r, i] * self.seg[i]); out_d.append(d[r, i]); out_p.append(near[r, i])
         return np.concatenate(out_s), np.concatenate(out_d), np.concatenate(out_p)
+
+    def follow(self, q, back=60.0, ahead=400.0):
+        """Arc lengths for a time-ordered trace: each point is matched to the nearest point of the ring within
+        [previous - back, previous + ahead], so crossovers (Suzuka) and parallel stretches can't make it jump."""
+        q = np.atleast_2d(np.asarray(q, float))
+        first, _, _ = self.project(q[:1])
+        prev, out = first[0], []
+        ap_all = q[:, None, :] - self.a[None]
+        t_all = np.clip((ap_all * self.ab[None]).sum(2) / np.maximum((self.ab ** 2).sum(1), 1e-12)[None], 0, 1)
+        near = self.a[None] + t_all[..., None] * self.ab[None]
+        d_all = np.hypot(*(near - q[:, None, :]).transpose(2, 0, 1))
+        s_all = self.cum[None, :-1] + t_all * self.seg[None]
+        for k in range(len(q)):
+            rel = np.mod(s_all[k] - prev + back, self.L)
+            ok = rel <= back + ahead
+            d = np.where(ok, d_all[k], np.inf)
+            i = int(np.argmin(d))
+            if not np.isfinite(d[i]) or d[i] > 60:
+                i = int(np.argmin(d_all[k]))
+            prev = s_all[k, i]
+            out.append(prev)
+        return np.array(out)
 
     def at(self, s):
         s = np.mod(np.atleast_1d(np.asarray(s, float)), self.L)
@@ -253,6 +337,22 @@ def load_laps(cache, year, key):
         })
     return out
 
+def clean_car_data(car, t0, dur):
+    """Drop OpenF1 car_data samples that are invalid (throttle or brake 104) or frozen (the same speed, rpm, gear and
+    throttle as the sample before, 3 or more times in a row). Returns (samples, longest gap in s within the lap)."""
+    keep, run = [], 0
+    for i, c in enumerate(car):
+        bad = (c.get("throttle") or 0) > 100 or (c.get("brake") or 0) not in (0, 100)
+        same = i > 0 and all(c.get(k) == car[i - 1].get(k) for k in ("speed", "rpm", "n_gear", "throttle"))
+        run = run + 1 if same else 0
+        if not bad and run < 3:
+            keep.append(c)
+    t = [ts(c["date"]) for c in keep]
+    inside = [x for x in t if t0 - 1 <= x <= t0 + dur + 1]
+    edges = [t0] + inside + [t0 + dur]
+    hole = max(b - a for a, b in zip(edges, edges[1:])) if inside else dur
+    return keep, hole
+
 def pos_at(lap, t):
     return np.c_[np.interp(t, lap["lt"], lap["xy"][:, 0]), np.interp(t, lap["lt"], lap["xy"][:, 1])]
 
@@ -295,6 +395,7 @@ class Circuit:
         self.cid, self.tid, self.key, self.year, self.geo = cid, tid, key, year, geo
         self.mv, self.laps, self.ev, self.season, self.cache = mv, laps, fia_ev, fia_season, cache
         self.flags, self.qa = [], {}
+        self.names, self.facts = None, None
         self.unit = geo["s"] * M                               # box units -> metres
         self.ring = Ring(np.asarray(geo["full"]) * self.unit)  # bacinger outline, metres, y down
 
@@ -696,9 +797,128 @@ class Circuit:
                 src.append(f"OpenF1 {self.year} qualifying (sectors{', DRS' if drs else ''})")
         if self.corners:
             src.append(f"corners {self.corner_src}")
+            names = (self.names or {})
+            if names:
+                known = {row[0] for row in d["c"]}
+                for label in names:
+                    if str(label) not in known:
+                        self.flag(f"corner_names.yaml names T{label}, which isn't a corner here")
+                for row in d["c"]:
+                    if row[0] in names:
+                        row.append(str(names[row[0]]))
+                src.append("corner names corner_names.yaml")
         src.append(f"line {self.line_src}")
+        lap, pole = self.pole_trace()
+        if lap:
+            d["lap"] = lap
+            mins = self.speed_minima_check(self.qa.pop("pole_speed"))
+            self.qa["speed_minima_to_corner_m"] = mins
+            what = "pole" if pole["position"] == 1 else f"P{pole['position']} qualifying lap"
+            src.append(f"lap: {pole['code']}'s {self.year} {what}, OpenF1 lap {pole['lap']['lap_number']}" + (f" ({pole['note']})" if pole["note"] else ""))
+        if self.facts:
+            d["f"] = self.facts
         d["src"] = "; ".join(src)
         return d
+
+    # -- the pole lap ----------------------------------------------------------
+    def pole_trace(self, n=LAP_SAMPLES):
+        """The pole lap resampled at n even lap fractions of the published outline, from the control line.
+
+        Positions are projected onto the outline to get the time at which the car passed each fraction; speed,
+        gear, throttle and brake are read from car_data at those times, height from the location z channel."""
+        if not self.year or not self.to_of:
+            return None, None
+        d = openf1_paths(self.cache, self.year, self.key)
+        rejected = []
+        for position in (1, 2, 3):
+            pole = pole_lap(self.cache, self.year, self.key, position)
+            if not pole:
+                break
+            lap = pole["lap"]
+            tag = f"{lap['driver_number']}_{lap['lap_number']}"
+            try:
+                loc = json.load(open(os.path.join(d, f"location_{tag}.json")))
+                car = json.load(open(os.path.join(d, f"car_{tag}.json")))
+            except OSError:
+                self.flag(f"P{position} lap not in the cache: run fetch")
+                continue
+            car, hole = clean_car_data(car, ts(lap["date_start"]), lap["lap_duration"])
+            if hole <= 3.0:
+                break
+            rejected.append(f"P{position} {pole['code']}'s lap has a {hole:.0f} s hole in its telemetry")
+        else:
+            pole = None
+        if not pole:
+            self.flag("no qualifying lap with complete telemetry")
+            return None, None
+        if rejected:
+            pole = dict(pole, note="; ".join(rejected + ([pole["note"]] if pole["note"] else [])))
+            self.flag("lap: " + pole["note"] + f"; used P{pole['position']} {pole['code']}")
+        L = self.ring.L
+        lt = np.array([ts(q["date"]) for q in loc]); xy = np.array([[q["x"], q["y"]] for q in loc], float)
+        z = np.array([q.get("z") or 0 for q in loc], float)
+        t0, dur = ts(lap["date_start"]), lap["lap_duration"]
+        rel = self.rel(self.ring.follow(self.to_of(xy)))
+        # lap distance along the outline as a function of time: unwrap, and put the lap start near 0
+        dist = rel.copy()
+        for k in range(1, len(dist)):
+            step = dist[k] - dist[k - 1]
+            if step < -L / 2: dist[k:] += L
+            elif step > L / 2: dist[k:] -= L
+        dist -= L * round(float(np.interp(t0, lt, dist)) / L)
+        dist = np.maximum.accumulate(dist)
+        # the published fractions -> outline distances -> times
+        fr = np.arange(n) / n
+        targets = np.interp(fr * self.poly.L, self.map_poly, self.map_full)
+        tf = np.interp(np.r_[targets, L], dist, lt)
+        if not (dist[0] < 0 < L < dist[-1]):
+            self.flag("pole lap trace doesn't cover the whole lap")
+        times, t_end = tf[:-1], tf[-1]
+        self.qa["pole_lap_time_from_trace"] = round(float(t_end - times[0]), 3)
+        if abs((t_end - times[0]) - dur) > 0.5:
+            self.flag(f"pole lap: line-to-line time from positions {t_end - times[0]:.2f} s vs official {dur:.3f} s")
+        ct = np.array([ts(c["date"]) for c in car])
+        speed = np.interp(times, ct, [c.get("speed") or 0 for c in car])
+        thr = np.interp(times, ct, [min(c.get("throttle") or 0, 100) for c in car])
+        idx = np.clip(np.searchsorted(ct, times) - 1, 0, len(ct) - 1)   # last sample at or before each time
+        gear = np.array([car[i].get("n_gear") or 0 for i in idx])
+        near = np.clip(np.abs(ct[None, :] - times[:, None]).argmin(1), 0, len(ct) - 1)
+        brake = np.array([1 if (car[i].get("brake") or 0) > 0 else 0 for i in near])
+        # height: smooth (about 80 m), relative to the lap's lowest point
+        zz = np.interp(times, lt, z)
+        k = max(1, int(round(80 / (L / n))))
+        zs = np.array([np.mean(np.take(zz, range(i - k, i + k + 1), mode="wrap")) for i in range(n)])
+        zs -= zs.min()
+        self.qa["pole_max_height_m"] = round(float(zs.max()) / 10, 1)
+        tt = np.round((times - times[0]) * 100).astype(int)
+        if (np.diff(tt) < 0).any():
+            self.flag("pole lap times not rising")
+        out = {
+            "y": int(self.year), "s": "Q", "d": pole["code"], "t": round(float(pole["time"]), 3),
+            "v": "".join("%03d" % min(999, max(0, round(v))) for v in speed),
+            "g": "".join("%d" % min(9, max(0, int(g))) for g in gear),
+            "th": "".join("%d" % min(9, max(0, int(t // 10))) for t in thr),
+            "br": "".join("%d" % b for b in brake),
+            "z": "".join("%03d" % min(999, max(0, round(h))) for h in zs),
+            "tt": "".join("%05d" % t for t in tt),
+        }
+        self.qa["pole_speed"] = speed
+        return out, pole
+
+    def speed_minima_check(self, speed):
+        """Distance (m) from each clear speed minimum of the pole lap to the nearest corner."""
+        n = len(speed); L = self.ring.L
+        if not self.corners:
+            return []
+        cfr = np.array([float(self.frac(r)) for _, r, _, _ in self.corners])
+        res = []
+        for i in range(n):
+            win = np.take(speed, range(i - 6, i + 7), mode="wrap")
+            if speed[i] == win.min() and win.max() - speed[i] > 40:
+                f = i / n
+                dd = np.minimum(np.abs(cfr - f), 1 - np.abs(cfr - f)).min() * L
+                res.append(round(float(dd)))
+        return res
 
     def openf1_sectors(self):
         if not self.laps:
@@ -801,11 +1021,13 @@ def qa_picture(c, d, path):
         of = c.openf1_sectors()
         for o in of:
             q = at(c.frac(o))[0]; ax.plot(*q, "x", color="#e53935", ms=7, zorder=7)
-    for lab, f, deg in d.get("c", []):
+    for row in d.get("c", []):
+        lab, f, deg = row[:3]
         q = at(f)[0]; r = math.radians(deg)
         ax.plot(*q, "o", color="#3949ab", ms=3, zorder=8)
-        ax.text(q[0] + math.cos(r) * span * 0.035, q[1] + math.sin(r) * span * 0.035, lab, color="#3949ab",
-                fontsize=8, ha="center", va="center", zorder=9)
+        ax.text(q[0] + math.cos(r) * span * 0.035, q[1] + math.sin(r) * span * 0.035,
+                lab + (f"\n{row[3]}" if len(row) > 3 else ""), color="#3949ab", fontsize=7 if len(row) > 3 else 8,
+                ha="center", va="center", zorder=9)
     if "pdf_corners" in c.qa and c.mv:
         for lab, r, deg, _ in c.qa["pdf_corners"]:
             q = at(c.frac(r))[0]; ax.plot(*q, "o", mfc="none", mec="#ff9800", ms=6, zorder=7)
@@ -816,6 +1038,19 @@ def qa_picture(c, d, path):
     for onsets in c.brakes:
         q = at(c.frac(onsets)); ax.plot(q[:, 0], q[:, 1], ".", color="0.35", ms=2, zorder=5)
     ax.set_aspect("equal"); ax.invert_yaxis(); ax.axis("off")
+    lap = d.get("lap")
+    if lap:   # the lap trace: speed and height against lap fraction, corners marked
+        n = len(lap["g"])
+        v = [int(lap["v"][3 * i:3 * i + 3]) for i in range(n)]
+        z = [int(lap["z"][3 * i:3 * i + 3]) / 10 for i in range(n)]
+        ax3 = fig.add_axes([0.37, 0.80, 0.17, 0.12])
+        x = [i / n for i in range(n)]
+        ax3.plot(x, v, color="#e53935", lw=1)
+        ax3.set_ylabel("km/h", fontsize=6); ax3.tick_params(labelsize=6)
+        for row in d.get("c", []):
+            ax3.axvline(row[1], color="#3949ab", lw=0.4, alpha=0.5)
+        ax4 = ax3.twinx(); ax4.plot(x, z, color="0.4", lw=0.8); ax4.tick_params(labelsize=6); ax4.set_ylabel("m", fontsize=6)
+        ax3.set_title(f"{lap['d']} {lap['y']} {lap['t']:.3f} s: speed (red), height (grey)", fontsize=7)
     title = f"{c.cid} ({c.tid})  len {d['len']} m  vertices {len(P.p)}"
     fig.text(0.02, 0.965, title, fontsize=12, weight="bold")
     fig.text(0.02, 0.94, d["src"], fontsize=8)
@@ -842,8 +1077,46 @@ def qa_picture(c, d, path):
 
 # ---------------------------------------------------------------- build
 
+def circuit_facts(cid, cache, hand, ev, c):
+    """d.f: scheduled race laps, race distance, first championship race, race lap record.
+
+    `hand` is the circuit's entry in circuit_facts.yaml (laps, lap length where no FIA map, record, sources).
+    The laps are checked against the winner's laps in Jolpica's results for the season used."""
+    if not hand:
+        return None
+    f = {}
+    laps = hand.get("laps")
+    year = 2026 if cid not in FACTS_FALLBACK_YEARS else FACTS_FALLBACK_YEARS[cid]
+    try:
+        races = json.load(open(os.path.join(cache, "jolpica", f"winners_{year}.json")))["MRData"]["RaceTable"]["Races"]
+        run = [int(r["Results"][0]["laps"]) for r in races if r["Circuit"]["circuitId"] == cid]
+    except (OSError, KeyError, ValueError):
+        run = []
+    if laps and run and run[0] != laps:
+        c.flag(f"facts: {laps} laps scheduled, the {year} winner ran {run[0]}" + (f" ({hand['laps_note']})" if hand.get("laps_note") else ""))
+    if not laps and run:
+        laps = run[0]
+    length = ev["length_km"] if ev else hand.get("length_km")
+    if laps:
+        f["laps"] = int(laps)
+        if length:
+            f["km"] = round(laps * length, 3)
+    try:
+        first = json.load(open(os.path.join(cache, "jolpica", f"first_{cid}.json")))["MRData"]["RaceTable"]["Races"]
+        if first:
+            f["first"] = int(first[0]["season"])
+    except (OSError, KeyError, ValueError):
+        pass
+    rec = hand.get("record")
+    if rec:
+        f["rec"] = {"t": str(rec["time"]), "who": rec["driver"], "y": int(rec["year"])}
+    return f or None
+
 def build(args):
     cache, fia = args.cache, load_fia(args.fia)
+    here = os.path.dirname(os.path.abspath(__file__))
+    names = yaml.safe_load(open(args.names or os.path.join(here, "corner_names.yaml"))) or {}
+    facts = yaml.safe_load(open(args.facts or os.path.join(here, "circuit_facts.yaml"))) or {}
     out, geos = build_tracks.build(os.path.join(cache, "bacinger"))
     if args.qa:
         os.makedirs(args.qa, exist_ok=True)
@@ -855,6 +1128,8 @@ def build(args):
         laps = load_laps(cache, year, key)
         ev = fia["events"].get(cid)
         c = Circuit(cid, tid, key, year, geos[tid], mv, laps, ev, (ev or {}).get("_season", fia["season"]), cache)
+        c.names = {str(k): v for k, v in ((names.get(cid) or {}).get("corners") or {}).items()}
+        c.facts = circuit_facts(cid, cache, facts.get(cid), ev, c)
         if not c.run():
             print(f"{cid}: no MultiViewer or OpenF1 data, left without details", file=sys.stderr)
             continue
@@ -888,6 +1163,8 @@ def main():
     b.add_argument("--fia", required=True, action="append", help="FIA yaml file; repeat for several seasons, oldest first")
     b.add_argument("--out", required=True); b.add_argument("--qa", help="folder for one check picture per circuit")
     b.add_argument("--report", help="write per-circuit QA numbers as JSON lines")
+    b.add_argument("--names", help="corner names yaml (default: corner_names.yaml beside this script)")
+    b.add_argument("--facts", help="circuit facts yaml (default: circuit_facts.yaml beside this script)")
     b.add_argument("--only", help="comma-separated circuit ids, for trying things out (the output then lacks the others' details)")
     args = ap.parse_args()
     (fetch if args.cmd == "fetch" else build)(args)

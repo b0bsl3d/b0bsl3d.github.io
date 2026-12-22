@@ -1,0 +1,34 @@
+# Circuit facts for tracks.json (d.f), hand-checked.
+# laps: scheduled race laps (checked against Jolpica's winner's laps; Canada and Sepang 2026 ran short, see notes).
+# length_km: only where there's no 2026 FIA map (the build otherwise uses the map's centreline length);
+#   race distance = laps x length. first comes from Jolpica (first championship race at the circuitId).
+# record: the race lap record (fastest lap in a Grand Prix race) on the current layout, as English Wikipedia
+#   states it in December 2026 (infobox "Race lap record"); source = the circuit's Wikipedia article.
+
+albert_park:   {laps: 58, record: {time: "1:19.813", driver: Charles Leclerc, year: 2024}, source: https://en.wikipedia.org/wiki/Albert_Park_Circuit}
+shanghai:      {laps: 56, record: {time: "1:32.238", driver: Michael Schumacher, year: 2004}, source: https://en.wikipedia.org/wiki/Shanghai_International_Circuit}
+suzuka:        {laps: 53, record: {time: "1:30.965", driver: Andrea Kimi Antonelli, year: 2025}, source: https://en.wikipedia.org/wiki/Suzuka_International_Racing_Course}
+bahrain:       {laps: 57, length_km: 5.412, record: {time: "1:31.447", driver: Pedro de la Rosa, year: 2005}, source: https://en.wikipedia.org/wiki/Bahrain_International_Circuit}
+jeddah:        {laps: 50, length_km: 6.174, record: {time: "1:30.734", driver: Lewis Hamilton, year: 2021}, source: https://en.wikipedia.org/wiki/Jeddah_Corniche_Circuit}
+miami:         {laps: 57, record: {time: "1:29.708", driver: Max Verstappen, year: 2023}, source: https://en.wikipedia.org/wiki/Miami_International_Autodrome}
+villeneuve:    {laps: 70, laps_note: "2026 race cut to 68 after two extra formation laps", record: {time: "1:13.078", driver: Valtteri Bottas, year: 2019}, source: https://en.wikipedia.org/wiki/Circuit_Gilles_Villeneuve}
+monaco:        {laps: 78, record: {time: "1:12.909", driver: Lewis Hamilton, year: 2021}, source: https://en.wikipedia.org/wiki/Circuit_de_Monaco}
+catalunya:     {laps: 66, record: {time: "1:15.743", driver: Oscar Piastri, year: 2025}, source: https://en.wikipedia.org/wiki/Circuit_de_Barcelona-Catalunya}
+red_bull_ring: {laps: 71, record: {time: "1:07.924", driver: Oscar Piastri, year: 2025}, source: https://en.wikipedia.org/wiki/Red_Bull_Ring}
+silverstone:   {laps: 52, record: {time: "1:27.097", driver: Max Verstappen, year: 2020}, source: https://en.wikipedia.org/wiki/Silverstone_Circuit}
+spa:           {laps: 44, record: {time: "1:44.701", driver: Sergio Pérez, year: 2024}, source: https://en.wikipedia.org/wiki/Circuit_de_Spa-Francorchamps}
+hungaroring:   {laps: 70, record: {time: "1:16.627", driver: Lewis Hamilton, year: 2020}, source: https://en.wikipedia.org/wiki/Hungaroring}
+zandvoort:     {laps: 72, record: {time: "1:11.097", driver: Lewis Hamilton, year: 2021}, source: https://en.wikipedia.org/wiki/Circuit_Zandvoort}
+monza:         {laps: 53, record: {time: "1:20.901", driver: Lando Norris, year: 2025}, source: https://en.wikipedia.org/wiki/Monza_Circuit}
+madring:       {laps: 57, record: {time: "1:35.587", driver: George Russell, year: 2026}, source: https://en.wikipedia.org/wiki/Madring}
+baku:          {laps: 51, record: {time: "1:43.009", driver: Charles Leclerc, year: 2019}, source: https://en.wikipedia.org/wiki/Baku_City_Circuit}
+sepang:        {laps: 56, laps_note: "2026 race ended after 55 laps (red flag at the start)", record: {time: "1:34.080", driver: Sebastian Vettel, year: 2017}, source: https://en.wikipedia.org/wiki/Sepang_International_Circuit}
+marina_bay:    {laps: 62, record: {time: "1:33.808", driver: Lewis Hamilton, year: 2025}, source: https://en.wikipedia.org/wiki/Marina_Bay_Street_Circuit}
+americas:      {laps: 56, record: {time: "1:36.169", driver: Charles Leclerc, year: 2019}, source: https://en.wikipedia.org/wiki/Circuit_of_the_Americas}
+rodriguez:     {laps: 71, record: {time: "1:17.774", driver: Valtteri Bottas, year: 2021}, source: https://en.wikipedia.org/wiki/Aut%C3%B3dromo_Hermanos_Rodr%C3%ADguez}
+interlagos:    {laps: 71, record: {time: "1:10.540", driver: Valtteri Bottas, year: 2018}, source: https://en.wikipedia.org/wiki/Interlagos_Circuit}
+vegas:         {laps: 50, record: {time: "1:33.365", driver: Max Verstappen, year: 2025}, source: https://en.wikipedia.org/wiki/Las_Vegas_Strip_Circuit}
+losail:        {laps: 57, record: {time: "1:22.384", driver: Lando Norris, year: 2024}, source: https://en.wikipedia.org/wiki/Lusail_International_Circuit}
+yas_marina:    {laps: 58, record: {time: "1:25.637", driver: Kevin Magnussen, year: 2024}, source: https://en.wikipedia.org/wiki/Yas_Marina_Circuit}
+portimao:      {laps: 66, length_km: 4.653, record: {time: "1:18.750", driver: Lewis Hamilton, year: 2020}, source: https://en.wikipedia.org/wiki/Algarve_International_Circuit}
+istanbul:      {laps: 58, length_km: 5.338, record: {time: "1:24.770", driver: Juan Pablo Montoya, year: 2005}, source: https://en.wikipedia.org/wiki/Istanbul_Park}

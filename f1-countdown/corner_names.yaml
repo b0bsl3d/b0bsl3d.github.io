@@ -1,0 +1,89 @@
+# Corner names for tracks.json (d.c rows get a 4th element), hand-checked.
+# Circuit (Jolpica circuitId) -> corners: {label as numbered on the 2026 FIA circuit map: name}, plus the sources used.
+# A name that covers several corners sits on the corner where it's usually used (Raidillon on T3, Becketts on T12).
+# Only names we're confident of, numbering included; a corner without a name is simply left out.
+# Circuits with no well-known corner names (Albert Park, Shanghai, Jeddah, Miami, Baku, Las Vegas, Lusail,
+# Yas Marina, Portimão, Istanbul) are left out.
+
+bahrain:
+  sources: [https://en.wikipedia.org/wiki/Bahrain_International_Circuit]
+  corners: {"1": Michael Schumacher}
+
+suzuka:
+  # Wikipedia names Dunlop, Degner, Spoon, 130R (as 15) and Casio; the numbering of the rest was checked against the
+  # corner positions on the 2026 FIA map.
+  sources: [https://en.wikipedia.org/wiki/Suzuka_International_Racing_Course]
+  corners: {"3": S Curves, "7": Dunlop, "8": Degner 1, "9": Degner 2, "11": Hairpin, "13": Spoon, "15": 130R,
+            "16": Casio Triangle}
+
+villeneuve:
+  sources: [https://en.wikipedia.org/wiki/Circuit_Gilles_Villeneuve]
+  corners: {"1": Senna S, "8": Pont de la Concorde, "10": L'Épingle, "14": Wall of Champions}
+
+monaco:
+  # names from Wikipedia's lap description; numbers checked against the corner positions on the 2026 FIA map
+  sources: [https://en.wikipedia.org/wiki/Circuit_de_Monaco]
+  corners: {"1": Sainte Dévote, "2": Beau Rivage, "3": Massenet, "4": Casino, "5": Mirabeau Haute,
+            "6": Fairmont Hairpin, "7": Mirabeau Bas, "8": Portier, "9": Tunnel, "10": Nouvelle Chicane, "12": Tabac,
+            "13": Swimming Pool, "17": La Rascasse, "19": Anthony Noghès}
+
+catalunya:
+  sources: [https://en.wikipedia.org/wiki/Circuit_de_Barcelona-Catalunya]
+  corners: {"1": Elf, "3": Renault, "4": Repsol, "5": Seat, "9": Campsa, "10": La Caixa}
+
+red_bull_ring:
+  sources: [https://redbullring.com/en/events-tickets/formula-1/formula-1-circuit]
+  corners: {"1": Niki Lauda, "9": Jochen Rindt}
+
+silverstone:
+  sources: [https://en.wikipedia.org/wiki/Silverstone_Circuit]
+  corners: {"1": Abbey, "2": Farm, "3": Village, "4": The Loop, "5": Aintree, "6": Brooklands, "7": Luffield,
+            "8": Woodcote, "9": Copse, "10": Maggotts, "12": Becketts, "14": Chapel, "15": Stowe, "16": Vale,
+            "17": Club}
+
+spa:
+  sources: [https://www.formula1.com/en/latest/article/explained-how-every-corner-at-the-circuit-de-spa-francorchamps-got-its-name.1o6cyXf5F6q9VFFcgMqTqs,
+            https://en.wikipedia.org/wiki/Circuit_de_Spa-Francorchamps]
+  corners: {"1": La Source, "2": Eau Rouge, "3": Raidillon, "5": Les Combes, "7": Malmedy, "8": Bruxelles,
+            "10": Pouhon, "12": Fagnes, "14": Campus, "15": Paul Frère, "17": Blanchimont, "18": Bus Stop}
+
+hungaroring:
+  sources: [https://en.wikipedia.org/wiki/Hungaroring]
+  corners: {"1": Nelson Piquet, "2": Lewis Hamilton, "4": Nigel Mansell, "11": Jean Alesi, "12": Michael Schumacher,
+            "13": Ayrton Senna}
+
+zandvoort:
+  sources: [https://en.wikipedia.org/wiki/Circuit_Zandvoort]
+  corners: {"1": Tarzan, "2": Gerlach, "3": Hugenholtz, "4": Hunserug, "6": Slotemaker, "7": Scheivlak, "8": Masters,
+            "11": Hans Ernst, "14": Arie Luyendyk}
+
+monza:
+  # names from Wikipedia; numbers checked against the corner positions on the 2026 FIA map
+  sources: [https://en.wikipedia.org/wiki/Monza_Circuit]
+  corners: {"1": Rettifilo, "3": Curva Grande, "4": Roggia, "6": Lesmo 1, "7": Lesmo 2, "8": Ascari, "11": Parabolica}
+
+madring:
+  sources: [https://www.formula1.com/en/latest/article/why-madrids-la-monumental-corner-lives-up-to-its-name.2tbqkIagDDXxFRR48YH4Ih,
+            https://en.wikipedia.org/wiki/Madring]
+  corners: {"12": La Monumental}
+
+sepang:
+  sources: [https://en.wikipedia.org/wiki/Sepang_International_Circuit]
+  corners: {"4": Langkawi Curve, "7": KLIA Curve, "9": Berjaya Tioman}
+
+marina_bay:
+  sources: [https://en.wikipedia.org/wiki/Marina_Bay_Street_Circuit]
+  corners: {"1": Sheares, "7": Memorial}
+
+americas:
+  sources: [https://en.wikipedia.org/wiki/Circuit_of_the_Americas]
+  corners: {"1": Big Red}
+
+rodriguez:
+  sources: [https://en.wikipedia.org/wiki/Aut%C3%B3dromo_Hermanos_Rodr%C3%ADguez]
+  corners: {"1": Moisés Solana, "17": Peraltada}
+
+interlagos:
+  sources: [https://en.wikipedia.org/wiki/Interlagos_Circuit]
+  corners: {"1": Senna S, "3": Curva do Sol, "4": Descida do Lago, "6": Ferradura, "8": Laranjinha, "9": Pinheirinho,
+            "10": Bico de Pato, "11": Mergulho, "12": Junção, "13": Café, "14": Subida dos Boxes, "15": Arquibancadas}

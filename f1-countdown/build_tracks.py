@@ -26,6 +26,7 @@ KEYS = {
 }
 NOTE = ("Circuit outlines from github.com/bacinger/f1-circuits (MIT, (c) Tomislav Bacinger), simplified. "
         "p: x then y, 3 digits each, 0..999 of the box; a: width/height; c: circuit latitude and longitude.")
+# The note is unchanged on purpose: the widget shows it. "b" ([lonMin, latMin, lonMax, latMax]) is described in README.md.
 EPS = 0.004   # simplification tolerance, as a fraction of the outline's longer side
 
 def rdp(pts, eps):
@@ -61,6 +62,9 @@ def outline(f):
     n = rdp(n[:far + 1], EPS)[:-1] + rdp(n[far:] + [n[0]], EPS)[:-1]
     w, h = (x1 - x0) / s, (y1 - y0) / s
     entry = {"name": f["properties"]["Name"], "a": round(a, 3), "p": encode(n, w, h)}
+    # map bounds: the degrees at the p grid's 0 and 999 edges (x = lon * k is linear in lon, y = -lat)
+    lons, lats = [p[0] for p in pts], [p[1] for p in pts]
+    entry["b"] = [round(min(lons), 6), round(min(lats), 6), round(max(lons), 6), round(max(lats), 6)]
     geo = {"k": k, "x0": x0, "y0": y0, "s": s, "w": w, "h": h, "a": a, "full": full, "n": n, "count": len(pts)}
     return entry, geo
 
@@ -76,6 +80,7 @@ def build(src_dir):
         entry, geo = outline(f)
         out["tracks"][tid] = entry
         if tid in loc: entry["c"] = [round(loc[tid][0], 3), round(loc[tid][1], 3)]   # circuit location (lat, lon), for the weather forecast
+        entry["b"] = entry.pop("b")   # keep "b" after "c"
         for key in KEYS.get(tid, []): out["keys"][key] = tid
         geos[tid] = geo
     return out, geos
