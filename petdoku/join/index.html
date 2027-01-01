@@ -33,6 +33,7 @@
     <p>If PetDoku is on this phone, tap the button and it will offer to join.</p>
     <div class="code" id="code"></div>
     <a class="button" id="open" href="#">Open PetDoku</a>
+    <p class="small" id="needs" hidden></p>
     <p class="small">Nothing happened? Open PetDoku yourself and type the code above when it asks for a pack code, or under Settings, Join another pack.</p>
     <p class="small">PetDoku is a private family game. If you don't have it yet, ask the person who sent you this link for an invitation.</p>
   </div>
@@ -46,7 +47,15 @@
   var code = (new URLSearchParams(location.search).get("code") || "").toUpperCase().replace(/[\s-]/g, "");
   if (/^[A-Z0-9]{6}$/.test(code)) {
     document.getElementById("code").textContent = code;
-    document.getElementById("open").href = "petdoku://join?code=" + code;
+    // "v" is the oldest build of the app that can use this invitation.
+    var v = new URLSearchParams(location.search).get("v") || "";
+    var needs = /^[0-9]{1,4}$/.test(v) ? v : "";
+    document.getElementById("open").href = "petdoku://join?code=" + code + (needs ? "&v=" + needs : "");
+    if (needs) {
+      var note = document.getElementById("needs");
+      note.textContent = "This invitation needs PetDoku build " + needs + " or newer. The build is on the last line of Credits in the app; update in TestFlight if yours is older.";
+      note.hidden = false;
+    }
     document.getElementById("invited").hidden = false;
   } else {
     document.getElementById("plain").hidden = false;

@@ -8,7 +8,7 @@ feature: pack invitation links.
 
 | File | What it is |
 | --- | --- |
-| `petdoku/join/index.html` | The page behind an invitation link, `https://b0bsl3d.github.io/petdoku/join/?code=XXXXXX`. It shows the six-character pack code and an "Open PetDoku" button. |
+| `petdoku/join/index.html` | The page behind an invitation link, `https://b0bsl3d.github.io/petdoku/join/?code=XXXXXX`. It shows the six-character pack code and an "Open PetDoku" button. An optional `&v=12` names the oldest build of the app that can use the invitation; the page prints it, and an older app says it needs an update. |
 | `.well-known/apple-app-site-association` (at the top of the repo, not in this folder) | Tells iOS that links under `/petdoku/join` belong to the PetDoku app, so a tap in Messages opens the app directly. |
 
 ## Why
