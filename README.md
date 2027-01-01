@@ -12,6 +12,7 @@ private repos.
 
 | Folder | Purpose |
 | --- | --- |
+| [petdoku/](petdoku/) | The page behind PetDoku's pack invitation links (`/petdoku/join/?code=…`). With [.well-known/apple-app-site-association](.well-known/apple-app-site-association), the link opens the app on a phone that has it. |
 | [f1-countdown/](f1-countdown/) | Assets for my F1 Countdown Claude Home Screen widget (carbon fibre background, country flags, circuit outlines), plus a [guide](f1-countdown/guide/README.md) with the prompt and pictures for making your own. |
 
 These addresses are in App Store Connect and in the apps themselves, so

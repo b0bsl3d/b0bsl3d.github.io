@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["4MDC77DTLF.com.mikeboyer.petdoku"],
+        "components": [
+          { "/": "/petdoku/join", "comment": "An invitation to a PetDoku pack" },
+          { "/": "/petdoku/join/*", "comment": "An invitation to a PetDoku pack" }
+        ]
+      }
+    ]
+  }
+}

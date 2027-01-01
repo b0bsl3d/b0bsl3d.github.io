@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Join a PetDoku pack</title>
+<meta property="og:title" content="Join our PetDoku pack">
+<meta property="og:description" content="Tap to open PetDoku and join the pack.">
+<style>
+  :root { --paper: #F6F3EE; --card: #FFFFFF; --ink: #735553; --soft: #8A6C6D; --accent: #E59840; --on: #3C2411; }
+  @media (prefers-color-scheme: dark) { :root { --paper: #1D1918; --card: #302927; --ink: #ECE1D9; --soft: #BBA9A3; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.45 ui-rounded, -apple-system, system-ui, sans-serif; }
+  main { max-width: 440px; margin: 0 auto; padding: 48px 24px; text-align: center; }
+  .mark { display: flex; justify-content: center; align-items: center; gap: 5px; font-weight: 900; font-size: 44px; }
+  .mark span { display: inline-flex; width: 46px; height: 46px; border-radius: 11px; color: #fff; font-size: 34px; align-items: center; justify-content: center; }
+  .mark span:nth-child(1) { background: #9379D0; transform: rotate(-4deg); }
+  .mark span:nth-child(2) { background: #5DB5AC; transform: rotate(3deg); }
+  .mark span:nth-child(3) { background: #E88BBB; transform: rotate(-2deg); margin-right: 3px; }
+  h1 { font-size: 24px; margin: 32px 0 8px; }
+  p { margin: 0 0 16px; color: var(--soft); }
+  .code { background: var(--card); border-radius: 16px; padding: 18px; margin: 20px 0; font: 900 34px/1 ui-monospace, Menlo, monospace; letter-spacing: 6px; color: var(--ink); user-select: all; }
+  a.button { display: block; background: var(--accent); color: var(--on); font-weight: 800; font-size: 19px; text-decoration: none; padding: 16px; border-radius: 999px; margin: 8px 0 24px; }
+  .small { font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="mark" role="img" aria-label="PetDoku"><span>P</span><span>E</span><span>T</span>doku</div>
+  <div id="invited" hidden>
+    <h1>You're invited to a pack</h1>
+    <p>If PetDoku is on this phone, tap the button and it will offer to join.</p>
+    <div class="code" id="code"></div>
+    <a class="button" id="open" href="#">Open PetDoku</a>
+    <p class="small">Nothing happened? Open PetDoku yourself and type the code above when it asks for a pack code, or under Settings, Join another pack.</p>
+    <p class="small">PetDoku is a private family game. If you don't have it yet, ask the person who sent you this link for an invitation.</p>
+  </div>
+  <div id="plain" hidden>
+    <h1>A private family puzzle game</h1>
+    <p>This page opens pack invitations. The link you followed has no pack code in it, so ask for it to be sent again.</p>
+  </div>
+</main>
+<script>
+  // The code is only ever shown as text and put in the app link; anything that isn't six letters or digits is ignored.
+  var code = (new URLSearchParams(location.search).get("code") || "").toUpperCase().replace(/[\s-]/g, "");
+  if (/^[A-Z0-9]{6}$/.test(code)) {
+    document.getElementById("code").textContent = code;
+    document.getElementById("open").href = "petdoku://join?code=" + code;
+    document.getElementById("invited").hidden = false;
+  } else {
+    document.getElementById("plain").hidden = false;
+  }
+</script>
+</body>
+</html>
